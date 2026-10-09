@@ -1124,8 +1124,10 @@
                   ///////////////////////////////////////////////////COMUNICAÇÃO COM GAS//////////////////////////////////////////////////////
                   ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
                     // const urlDoScript = "https://script.google.com/macros/s/AKfycbwXoNqeebjQiEdjBjVKjfd9qd2_5OkXy3SgUXZ0EfngU-tP54Y_VItDtlrGzYJMqqUe/exec";
-                  
-                  
+                  const MAX_TENTATIVAS = 5; var usarLinkReserva; //tentativas de reenvio em caso de falha
+
+
+
                   function enviarArray(funcaoQueRecebeDeVolta) {//alert(funcaoQueRecebeDeVolta)
                   
                   //Diz para o HTML se ele pertence ao GAS ou se é um HTML externo (aí loga pela API do Google)
@@ -1207,7 +1209,7 @@
                   
                   
                                 
-                      const teste = (location.search.slice(1) == "teste"), 
+                      const teste = (location.search.slice(1) == "teste") || usarLinkReserva, 
                             back = (teste)?"https://script.google.com/macros/s/AKfycbxBz7h3pmIJll6C_YRgy3wmVz54kuy6cuajYwwSN1PjTSFp4Uo84xiAhT720_XhyMf4/exec":
                                           "https://script.google.com/macros/s/AKfycbyxJe1XqxJ_ospEDhlju8lYr_EsTIU7VOuQvLLBhyHoZfibA8HpwRd64XG149LQ9kUvfA/exec";
                                 // Para evitar problemas de cache limpando ele
@@ -1248,36 +1250,58 @@
                             }
                         })
                         .catch(error => {  /////////////Exibe erros se caso nem envie/////////////
-                            console.error('Erro ao enviar os dados:', error);
-                            mensagemRespostaDiv.innerHTML = `Erro na comunicação: ${error.message}`;
-                            // if (confirm("Ocorreu um erro de carregamento.\n\nRecarregue a página.")) { location.reload(); }
-                            
-                            let segundos = 2;
-                            const identificacao = document.getElementById("identificacao");
+                                                    
+                          console.error('Erro ao enviar os dados:', error);
+                          mensagemRespostaDiv.innerHTML = `Erro na comunicação: ${error.message}`;
+                          // if (confirm("Ocorreu um erro de carregamento.\n\nRecarregue a página.")) { location.reload(); }
 
-                            identificacao.innerHTML = `
-                                <h1>Ocorreu um erro de carregamento.<br><br>
-                                A página será recarregada em <span id="contadorReload">${segundos}</span> segundos.</h1>
-                                <button id="cancelarReload" type="button">Cancelar</button>
-                            `;
+                          if (String(funcaoQueRecebeDeVolta).includes("tabelaDados_QEA_provOn")) {
 
-                            const contador = document.getElementById("contadorReload");
-                            const botaoCancelar = document.getElementById("cancelarReload");
+                              let tentativas = Number(sessionStorage.getItem("tentativasReload") || 0);
 
-                            const timer = setInterval(() => {
-                                segundos--;
-                                contador.textContent = segundos;
+                              if (tentativas >= MAX_TENTATIVAS) {
+                                  document.getElementById("identificacao").innerHTML =
+                                      "<h1>Limite de tentativas atingido. Recarregamento interrompido.</h1>";
+                                      sessionStorage.setItem("tentativasReload", 0);
 
-                                if (segundos <= 0) {
-                                    clearInterval(timer);
-                                    location.reload();
-                                }
-                            }, 1000);
+                                  return;
+                              }
 
-                            botaoCancelar.onclick = () => {
-                                clearInterval(timer);
-                                identificacao.innerHTML = "<h1>Recarregamento cancelado.</h1>";
-                            };
+                              sessionStorage.setItem("tentativasReload", ++tentativas);
+
+                              let segundos = 2;
+                              const identificacao = document.getElementById("identificacao");
+
+                              identificacao.innerHTML = `
+                                  <h1>Ocorreu um erro de carregamento.<br><br>
+                                  Tentativa ${tentativas} de ${MAX_TENTATIVAS}.<br>
+                                  A página será recarregada em <span id="contadorReload">${segundos}</span> segundos.</h1>
+                                  <button id="cancelarReload" type="button">Cancelar</button>
+                              `;
+
+                              const contador = document.getElementById("contadorReload");
+                              const botaoCancelar = document.getElementById("cancelarReload");
+
+                              const timer = setInterval(() => {
+                                  segundos--;
+                                  contador.textContent = segundos;
+
+                                  if (segundos <= 0) {
+                                      clearInterval(timer);
+                                      location.reload();
+                                  }
+                              }, 1000);
+
+                              botaoCancelar.onclick = () => {
+                                  clearInterval(timer);
+                                  identificacao.innerHTML = "<h1>Recarregamento cancelado.</h1>";
+                              };
+
+                          }
+                          else{
+                            alert('Houve um erro no processamento\nRepita a ação')
+                            usarLinkReserva = true;  // função ainda não carregada: notificacao('aviso',['Houve um erro no processamento!','Repita a ação',5])
+                          }
                         });
                   
                   
@@ -1287,24 +1311,10 @@
                   
                   
                   };
+                
                   
                   
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  
-                  }
+                }
                   // inicio();
                   
                     
