@@ -645,55 +645,272 @@
             <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< -->*/
 
 
-          /* Todas as tabelas */
-          #perguntaAula .tableProvOn{
-              width: 100%;
-              margin: 0 0 24px;
-              border-collapse: collapse;
-              table-layout: fixed;
-              background: rgba(250, 250, 250, 0.1);
-              border: 1px solid #cfcfcf;
-              border-radius: 10px;
-              overflow: hidden;
-              box-shadow: 0 2px 10px rgba(0,0,0,.06);
+                    /* Quadro geral da prova */
+          .quadroProvOn{
+              --giz: #f3efe2;
+              --giz-suave: #b9c7bd;
+              --madeira: #bda27e;
+              --areia: #efd8aa;
+              --cartao: #233636;
+              --linha: rgba(243, 239, 226, .18);
+              --input-bg: #f7f3e6;
+              max-width: 960px;
+              margin: 0 auto 32px;
+              padding: clamp(14px, 3vw, 32px);
+              background: #1c2e2e;
+              border: 1px solid var(--madeira);
+              border-radius: 14px;
+              color: var(--giz);
+              font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+              font-size: 18px;
+              line-height: 1.55;
+              text-align: left;
           }
 
-          /* Cabeçalho */
-          #perguntaAula .tableProvOn th{
-              background: rgba(0,0,0,.04);
-              padding: 12px 16px;
-              font-size: 1.1em;
-              font-weight: 600;
-              text-align: left;
-              border-bottom: 1px solid #d8d8d8;
-
+          /* Cabeçalho da prova */
+          .cabecalhoProvOn{
               display: flex;
-              align-items: center;
+              flex-wrap: wrap;
+              align-items: flex-start;
               justify-content: space-between;
-              gap: 12px;
+              gap: 12px 24px;
+              padding-bottom: 14px;
+              border-bottom: 2px solid var(--madeira);
+          }
+
+          .cabecalhoProvOn h1{
+              font-size: 1.7em;
+              line-height: 1.2;
+              color: var(--areia);
+          }
+
+          .subtituloProvOn{
+              margin-top: 4px;
+              font-size: .86em;
+              color: var(--giz-suave);
+          }
+
+          /* Prazo: fica vermelho nos últimos 30 segundos */
+          .prazoProvOn{
+              padding: 6px 12px;
+              border: 1px solid var(--linha);
+              border-radius: 8px;
+              background: rgba(0, 0, 0, .22);
+              font-size: .86em;
+              white-space: nowrap;
+          }
+
+          .prazoProvOn.urgenteProvOn{
+              border-color: #ff8a80;
+              background: #7a1f1f;
+              font-weight: 700;
+              animation: blinking .5s infinite alternate;
+          }
+
+          /* Notas e aviso */
+          .notasProvOn{
+              display: flex;
+              flex-wrap: wrap;
+              gap: 6px;
+              margin-top: 12px;
+          }
+
+          .notasProvOn:empty{ display: none; }
+
+          .chipProvOn{
+              padding: 2px 10px;
+              border: 1px solid var(--linha);
+              border-radius: 999px;
+              background: rgba(0, 0, 0, .2);
+              font-size: .8em;
+              color: var(--giz);
+          }
+
+          .chipProvOn.destaqueProvOn{
+              border-color: var(--areia);
+              color: var(--areia);
+              font-weight: 700;
+          }
+
+          .avisoProvOn{
+              margin: 12px 0 18px;
+              padding: 8px 12px;
+              border-left: 4px solid #e6c34a;
+              border-radius: 4px;
+              background: rgba(230, 195, 74, .12);
+              font-size: .84em;
+              color: #f2dc8c;
+          }
+
+          .avisoProvOn button{
+              margin-left: 12px;
+              padding: 2px 10px;
+              border: 1px solid #e6c34a;
+              border-radius: 6px;
+              background: transparent;
+              color: inherit;
+              font-family: inherit;
+              font-size: .92em;
+              cursor: pointer;
+          }
+
+          /* Cartão de cada assunto: a tabela vira uma coluna única */
+          #perguntaAula .tableProvOn,
+          #perguntaAula .tableProvOn tbody,
+          #perguntaAula .tableProvOn tr,
+          #perguntaAula .tableProvOn td{
+              display: block;
+          }
+
+          #perguntaAula .tableProvOn{
+              margin: 0 0 20px;
+              background: var(--cartao);
+              border: 1px solid var(--linha);
+              border-radius: 10px;
+              overflow: hidden;
+          }
+
+          #perguntaAula.encerradaProvOn{
+              pointer-events: none;
+              opacity: .35;
+          }
+
+          /* Cabeçalho do assunto */
+          #perguntaAula .tableProvOn th{
+              display: grid;
+              grid-template-columns: minmax(0, 1fr) auto;
+              align-items: center;
+              gap: 8px 16px;
+              padding: 12px 16px;
+              background: rgba(0, 0, 0, .22);
+              border-bottom: 2px solid var(--madeira);
+              font-weight: 400;
+              text-align: left;
+          }
+
+          .tituloAssuntoProvOn{
+              font-size: 1.12em;
+              font-weight: 700;
+              color: var(--areia);
           }
 
           /* Botão do cabeçalho */
           #perguntaAula .tableProvOn th>button{
-              margin-left: auto;
-              padding: 8px 18px;
+              padding: 8px 16px;
               border: none;
               border-radius: 6px;
-              background: #1f6fd8;
-              color: #fff;
-              font-size: .88rem;
-              font-weight: 600;
+              background: var(--areia);
+              color: #2b1c0c;
+              font-family: inherit;
+              font-size: .82em;
+              font-weight: 700;
               cursor: pointer;
               transition: .18s;
               white-space: nowrap;
           }
 
-          #perguntaAula .tableProvOn th>button:hover{
-              background: #185ab0;
+          #perguntaAula .tableProvOn th>button:hover:not(:disabled){
+              background: #fff0cc;
           }
 
-          #perguntaAula .tableProvOn th>button:active{
+          #perguntaAula .tableProvOn th>button:active:not(:disabled){
               transform: scale(.98);
+          }
+
+          #perguntaAula .tableProvOn th>button:disabled{
+              background: transparent;
+              box-shadow: inset 0 0 0 1px var(--linha);
+              color: var(--giz-suave);
+              cursor: default;
+          }
+
+          .statusProvOn{
+              grid-column: 1 / -1;
+              display: flex;
+              flex-wrap: wrap;
+              gap: 6px;
+          }
+
+          /* Questões */
+          #perguntaAula .tableProvOn td{
+              padding: 16px;
+              border-bottom: 1px solid var(--linha);
+          }
+
+          #perguntaAula .tableProvOn tr:last-child td{
+              border-bottom: none;
+          }
+
+          .numQuestaoProvOn{
+              font-weight: 700;
+              color: var(--areia);
+          }
+
+          .pesoQuestaoProvOn{
+              font-size: .82em;
+              font-weight: 700;
+              color: var(--giz-suave);
+          }
+
+          /* Campos de resposta */
+          #perguntaAula .inputesProvOn:not([type=radio]):not([type=checkbox]){
+              min-height: 32px;
+              margin: 2px 4px;
+              padding: 2px 8px;
+              border: 1px solid var(--madeira);
+              border-radius: 6px;
+              background: var(--input-bg);
+              color: #1c2b2b;
+              font-family: inherit;
+              font-size: .9em;
+              opacity: 1;
+              -webkit-text-fill-color: #1c2b2b;
+          }
+
+          #perguntaAula .tableProvOn input:invalid+b:before{ color: #f2dc8c; }
+
+          #perguntaAula .inputesProvOn:focus{
+              outline: 2px solid var(--areia);
+              outline-offset: 1px;
+          }
+
+          #perguntaAula .inputesProvOn:not([type=radio]):not([type=checkbox]):invalid{
+              background: #ffdddd;
+              color: #b00020;
+              -webkit-text-fill-color: #b00020;
+          }
+
+          /* Feedback dos itens SHOW */
+          #perguntaAula .inputesProvOn.certoProvOn:not([type=radio]):not([type=checkbox]){
+              border-color: #5fa52e;
+              background: #dbffaf;
+          }
+
+          #perguntaAula .inputesProvOn.erradoProvOn:not([type=radio]):not([type=checkbox]){
+              border-color: #d9534f;
+              background: #ffcccc;
+          }
+
+          #perguntaAula .certoProvOn + label{ color: #bdf08f; }
+          #perguntaAula .erradoProvOn + label{ color: #ff9d9d; }
+
+          /* Assunto sem envios restantes */
+          #perguntaAula .tableProvOn.encerradoProvOn td{
+              background: rgba(0, 0, 0, .12);
+          }
+
+          /* Celular */
+          @media (max-width: 600px){
+              .quadroProvOn{ font-size: 16px; border-radius: 8px; }
+              .prazoProvOn{ white-space: normal; }
+              #perguntaAula .tableProvOn th{ grid-template-columns: minmax(0, 1fr); }
+              #perguntaAula .tableProvOn th>button{ width: 100%; white-space: normal; }
+              #perguntaAula .tableProvOn td img{ float: none; max-width: 100%; height: auto !important; margin: 8px auto; }
+          }
+
+          /* Questão sem imagem vem com <img src=""> */
+          #perguntaAula .tableProvOn td img[src=""]{
+              display: none !important;
           }
 
           meugab {
@@ -1525,224 +1742,201 @@
               ///////////////////////////////////////////        Prova Online        /////////////////////////////////////////////////////
               ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+              const SEGUNDOS_FORA_PROVON = 3;   //Tempo fora da página que troca os valores das questões
 
-              function iniciarProvOn(a){ //console.log("a do ProvOn: "+a[1])
-                    if(a!=false){
-                      a = a.split("𢆯")
-                      document.getElementById('questaoEmAula').outerHTML = 
-                    `<div id="questaoEmAula" style="padding: 44px;background: #1c2e2e;border-radius: 45px 30px 104px 104px;font-size: 28px;line-height: 1.5em;text-align: center;border: 15px solid #ffffff;">  
-                    
-                    <!-- Antigo botão único de submeter respostas -->
-                    <span id="submitProvOn" style="color: #006969;background-color: #07e7e7;border-radius: 14px;font-size: 23px;font-family: ui-monospace;font-weight: bolder;">Informação de tempo
-                    <div id="prazoProvOn" style="color: yellow;font-size: 15px;">(Envio até ` + a[4].replace(/(\w+) (\w+) (\w+) (\w+) (.*?) (.*?)$/, '$5') + `)<span id="faltamProvOn" style="color:red;"></span></div>
-                    </span>
+              function iniciarProvOn(a){
+                    if(!a) return;
 
-
-                    <span id="notaProvOn"></span>
-                    <h1 style='text-align:center;'>Prova </h1>
-                    ( 0 - ` + a[3] + ` )<br>
-                      <div>Dados: ` + a[2].replace(/\.pptx/,"")+ `<br> 
-                        <b style="font-size: 13px;color:yellow;">⚠️ AO SAIR DA PÁGINA AS QUESTÕES SERÃO ALTERADAS ⚠️</b></div>
-                      <div id="perguntaAula" style="padding: 16px;text-align: left;">` + a[0] + `</div>   
+                    document.getElementById('questaoEmAula').outerHTML =
+                    `<div id="questaoEmAula" class="quadroProvOn">
+                      <div class="cabecalhoProvOn">
+                        <div>
+                          <h1>Prova</h1>
+                          <div class="subtituloProvOn">Valor: 0 a ` + a.peso + (a.dados ? ` · Dados: ` + a.dados.replace(/\.pptx/,"") : "") + `</div>
+                        </div>
+                        <div id="prazoProvOn" class="prazoProvOn">Envio até ` + new Date(a.prazo).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}) + `<span id="faltamProvOn"></span></div>
+                      </div>
+                      <div id="notaProvOn" class="notasProvOn"></div>
+                      <div class="avisoProvOn">⚠️ Ao sair da página, as questões serão alteradas.` + (a.simulavel ? `<button type="button" onclick="atualizarProvOn(true)">Simular saída</button>` : "") + `</div>
+                      <div id="perguntaAula"></div>
                     </div>
                       `;
-                    //////////////  Ocultar demais elementos //////////////////////
-                    // document.getElementById('mostrardados').style.display = "none";   //Atualizar variáveis
 
-                    document.getElementById('asnotas').setAttribute("varProvOn", a[1]);   //Atualizar variáveis
-                    document.getElementById('asnotas').setAttribute("nRow", a[6]); 
-                    document.getElementById('asnotas').setAttribute("nProvOn", a[3]); 
-                    document.getElementById('asnotas').setAttribute("nCarimbosProvOn", a[5]); 
-                  
-                  
-                      sessionStorage.setItem("varProvOn", a[1]);   //Salvando informação em atributo oculto no navegador no carregamento do site
-                     // console.log(sessionStorage.getItem("varProvOn")); // Recuperando a informação
-                  
-                                    
-                  
-                      var submitProvOn = document.getElementById('submitProvOn'), faltamProvOn = document.getElementById('faltamProvOn'), isLarge = false;
-                      var prazo = new Date(a[4]), prazoMenos30 = new Date(new Date().setTime(prazo.getTime() - 30 * 1000)), faltam = 29;
-                  
-                    //Atualizar questão se sair da página por mais de 2 segundos
-                      var tempo = -1, contaPlay = setInterval(function() { 
-                  
-                        //Faz botão de envio piscar faltando 30 para o final do prazo
-                        var now = new Date();        //console.log(prazo +"\n"+ now +"\n"+ prazoMenos30  +"\n\n"+ (prazo > now)+"\n"+ (prazoMenos30 > now)+"\n"+ (prazoMenos30 > prazo)+"\n\n"+ (typeof now) + "\n"+ (typeof prazoMenos30) + "\n"+ (typeof prazo) )
-                        if(now < prazo && now > prazoMenos30){        
-                          if (isLarge) {submitProvOn.style.transform = "scale(0.9)";} 
-                          else {submitProvOn.style.transform = "scale(1.0)";/*prazoProvOn.style.color = "yellow";*/}
-                          isLarge = !isLarge; 
-                          faltamProvOn.innerHTML = " Faltam "+ faltam +" s"; //Mostra um contador regressivo
-                          faltam--;
-                        }
-                        
-                  
-                        if(tempo>0){ tempo++; }
-                        if (tempo > 3) {
-                          tempo = -2;
-                          atualizarProvOn();
-                        }
-                      }, 1000)
-                  
+                    preencherProvOn(a);
 
+                    //Destaca o prazo faltando 30 segundos para o final
+                    var prazoProvOn = document.getElementById('prazoProvOn'), faltamProvOn = document.getElementById('faltamProvOn');
+                    var prazo = new Date(a.prazo), prazoMenos30 = new Date(prazo.getTime() - 30 * 1000);
 
+                    setInterval(function() {
+                      var now = new Date();
+                      if(now < prazo && now > prazoMenos30){
+                        prazoProvOn.classList.add("urgenteProvOn");
+                        faltamProvOn.textContent = " · Faltam " + Math.ceil((prazo - now)/1000) + " s";
+                      }else if(now >= prazo){
+                        faltamProvOn.textContent = " · Prazo encerrado";
+                      }
+                    }, 1000);
 
+                    //Troca os valores quando o aluno volta depois de ficar fora da página
+                    var saiuEm = 0;
+                    document.addEventListener('visibilitychange', function() {
+                      if(document.hidden){ saiuEm = Date.now(); return; }
+                      var tempoFora = (Date.now() - saiuEm)/1000;
+                      saiuEm = 0;
+                      if(tempoFora > SEGUNDOS_FORA_PROVON && new Date() < prazo){ atualizarProvOn(); }
+                    });
 
-
-                      document.addEventListener('visibilitychange', function() {
-                        if (document.hidden) { tempo = 1;} 
-                        else { 
-                            if(tempo == -2){notificacao('aviso',['Atualização de questão!','A questão foi atualizada pois você deixou a página.',5]);}
-                            tempo = -1;
-                        } });
-                  
-                  
-
-                        
-
-                      ////////////////////Impede que a página recarregue//////////////////////
-                      document.addEventListener("keydown", (e) => {
-                        const recarregar =  e.key === "F5" || (e.ctrlKey && e.key.toLowerCase() === "r");
-
-                        if (recarregar) {
-                          e.preventDefault();
-                          console.log("Recarregamento bloqueado");
-                        }
-                      });
-                      /////////////////////////////////////////////////////////////////////////
-
-                      //Imprede a sugetão automática de valores que oculta a formatação do input, que é importante para o feedback de cores
-                      document.querySelectorAll('table.tableProvOn input').forEach(el => { el.setAttribute('autocomplete', 'off');      });
-                    }
+                    ////////////////////Impede que a página recarregue//////////////////////
+                    document.addEventListener("keydown", (e) => {
+                      const recarregar =  e.key === "F5" || (e.ctrlKey && e.key.toLowerCase() === "r");
+                      if (recarregar) { e.preventDefault(); }
+                    });
                 }
 
 
 
+              //Monta as tabelas e devolve a cada assunto o estado salvo na planilha
+              function preencherProvOn(a){
+                    document.getElementById('perguntaAula').innerHTML = a.assuntos.map(function(assunto){ return assunto.html; }).join("");
+                    exibirNotasProvOn(a.textoNotas);
+
+                    //Impede a sugestão automática de valores que oculta a formatação do input, importante para o feedback de cores
+                    document.querySelectorAll('table.tableProvOn input').forEach(el => { el.setAttribute('autocomplete', 'off'); });
+
+                    a.assuntos.forEach(function(assunto){
+                      var tabela = document.getElementById('provOn_' + assunto.idx);
+                      statusAssuntoProvOn(tabela, assunto);
+                      if(assunto.esgotado){
+                        restaurarRespostasProvOn(assunto.respostas);
+                        colorirProvOn(assunto.itens);
+                        bloquearAssuntoProvOn(tabela);
+                      }
+                    });
+                }
 
 
 
+              //Transforma o texto {Assunto:nota📤}{Total:nota/peso📝} em etiquetas no topo da prova
+              function exibirNotasProvOn(texto){
+                    document.getElementById('notaProvOn').innerHTML = (String(texto || "").match(/\{[^{}]*\}/g) || []).map(function(nota){
+                      var m = nota.match(/^\{(.*):(.*?)(📤|📝)\}$/u);
+                      if(!m) return "";
+                      return '<span class="chipProvOn' + (m[3] === "📝" ? ' destaqueProvOn' : '') + '">' + m[1] + ': ' + m[2] + '</span>';
+                    }).join("");
+                }
 
-                  
-                  function atualizarProvOn(){
-                  var turma = parseInt(document.getElementById("armazem").getAttribute("turma"));
-                  var e_mail = parseInt(document.getElementById("armazem").getAttribute("e_mail"));
-                  var nome = parseInt(document.getElementById("armazem").getAttribute("nome"));
-                  var row_al = parseInt(document.getElementById("armazem").getAttribute("row_al"));
-                  
-                  
-                  //Antes: google.script.run.withSuccessHandler
-                  enviarArray(  function(m){          //console.log((m.split('𢆯'))[0]);
+
+
+              function statusAssuntoProvOn(tabela, assunto){
+                    var etiquetas = ['<span class="chipProvOn">Envios: ' + assunto.envios + ' de ' + assunto.limite + '</span>'];
+                    if(assunto.nota !== null){
+                      etiquetas.push('<span class="chipProvOn destaqueProvOn">Nota: ' + String(assunto.nota).replace(".",",") + ' de ' + String(assunto.valor).replace(".",",") + '</span>');
+                    }
+                    if(assunto.ocultos){
+                      var o = assunto.ocultos, contagem = [];
+                      if(o.certos){ contagem.push(o.certos + (o.certos > 1 ? " certos" : " certo")); }
+                      if(o.erros){  contagem.push(o.erros + (o.erros > 1 ? " errados" : " errado")); }
+                      if(o.branco){ contagem.push(o.branco + " em branco"); }
+                      if(contagem.length){ etiquetas.push('<span class="chipProvOn">Itens sem cor: ' + contagem.join(", ") + '</span>'); }
+                    }
+                    tabela.querySelector(".statusProvOn").innerHTML = etiquetas.join("");
+                }
+
+
+
+              function bloquearAssuntoProvOn(tabela){
+                    tabela.querySelectorAll("input,select,button").forEach(function(el){ el.disabled = true; });
+                    tabela.classList.add("encerradoProvOn");
+                    tabela.querySelector("th>button").textContent = "Envios encerrados";
+                }
+
+
+
+              function colorirProvOn(itens){
+                    itens.forEach(function(item){
+                      var elemento = document.getElementById(item.id);
+                      if(!elemento) return;
+                      elemento.classList.toggle("certoProvOn", item.s === "✅");
+                      elemento.classList.toggle("erradoProvOn", item.s === "❌");
+                    });
+                }
+
+
+
+              //Recoloca nos campos as respostas salvas em FO, no formato ⦅01🠚id{a}🠖"valor"⦆
+              function restaurarRespostasProvOn(respostas){
+                    (String(respostas || "").match(/⦅.*?⦆/gu) || []).forEach(function(item){
+                      var m = item.match(/^⦅(.*?)🠖(.*)⦆$/u);
+                      if(!m) return;
+                      var elemento = document.getElementById(m[1]), valor = m[2].replace(/^"|"$/g,"");
+                      if(!elemento) return;
+                      if(elemento.type === "checkbox" || elemento.type === "radio"){ elemento.checked = (valor !== "☐"); }
+                      else{ elemento.value = valor; }
+                    });
+                }
+
+
+
+              function atualizarProvOn(simularSaida){
+                    var row_al = parseInt(document.getElementById("armazem").getAttribute("row_al"));
+
+                    enviarArray(function(m){
                       if(m){
-                        var zzz = m.split('𢆯');
-                        document.getElementById('perguntaAula').innerHTML = zzz[0];  //Atualizar pergunta
-                        document.getElementById("perguntaAula").setAttribute("style","padding: 16px; text-align: left; pointer-events:auto; opacity: 1.0;")
-                        document.getElementById('asnotas').setAttribute("varProvOn", zzz[1]);   //Atualizar variáveis
-                        document.getElementById('questaoEmAula').style.display = "block";
-                      }else{document.getElementById('questaoEmAula').style.display = "none"; }
-                  
-                      }).puxarProvOn([turma,e_mail,nome,row_al]); 
-
-
-                  }
-                  
+                        preencherProvOn(m);
+                        if(m.trocou){ notificacao('aviso',['Atualização de questão!','As questões foram alteradas porque você deixou a página.',5]); }
+                        else if(m.professor){ notificacao('aviso',['Visualização do professor','Sair da página não altera os valores deste aluno.',5]); }
+                      }else{
+                        notificacao('aviso',['O prazo de envio expirou','',10]);
+                        document.getElementById("perguntaAula").classList.add("encerradaProvOn");
+                      }
+                    }).puxarProvOn(row_al, simularSaida === true);
+                }
 
 
 
+              function avaliarProvOn(tabela){
+                    var row_al = parseInt(document.getElementById("armazem").getAttribute("row_al")),
+                        resposta = capturar("inputesProvOn_" + tabela.dataset.idx).join(""),
+                        botao = tabela.querySelector("th button");
 
+                    botao.disabled = true;
+                    notificacao('animacao',['https://cdn.pixabay.com/animation/2023/08/15/07/22/07-22-02-443_512.gif',250,15]);
 
-                  //Basicamente só colado aqui (exceto primeiras linhas):
-                  function avaliarProvOn(assuntoID,tabela){  // google.script.run.withSuccessHandler(  function(m){     alert(m)      }).corrigirProvOn(); 
-//  localStorage.setItem("registrarplanilha", true);
-                    var resposta = capturar("inputesProvOn_" + assuntoID).join("");   
-                    let numerosQuestResp = [...resposta.matchAll(/⦅(\d+)🠚/g)].map(m => m[1]); 
+                    enviarArray(function(retorno){
+                      botao.disabled = false;
 
-                  // console.log(assuntoID,variaveisProvOn)                 //   console.log(resposta);
-                      var row_al = parseInt(document.getElementById("armazem").getAttribute("row_al"));
-                   // var nRow = parseInt(document.getElementById("asnotas").getAttribute("nRow"));  //  console.log(nRow);//alert(nColVD);
-                      var nPergunta = parseInt(document.getElementById("asnotas").getAttribute("nProvOn"));             //    console.log(nPergunta);
-                               
-                      // var variaveis = variaveisProvOn || document.getElementById("asnotas").getAttribute("varProvOn");               // console.log(variaveis);
-                      // console.log("Todas as variáveis: ",document.getElementById("asnotas").getAttribute("varProvOn"));               // console.log(variaveis);
-                      var variaveis = [...tabela.querySelectorAll("[data-var]")].map(el => el.dataset.var).join("") || document.getElementById("asnotas").getAttribute("varProvOn");  
-                      // console.log("variaveis do " + assuntoID + ": ",variaveis)
+                      switch (retorno.status) {
+                        case "ok":
+                          colorirProvOn(retorno.itens);
+                          statusAssuntoProvOn(tabela, retorno);
+                          exibirNotasProvOn(retorno.textoNotas);
+                          if(retorno.esgotado){ bloquearAssuntoProvOn(tabela); }
+                          notificacao('aviso',['Respostas registradas!', retorno.esgotado ? 'Os envios deste assunto terminaram.' : 'Ainda há envio disponível: vale a nota do último envio.',6]);
+                        break;
 
-                      var turma = document.getElementById("avaliacaoAberta").getAttribute("turma"),             
-                        mail = document.getElementById("verEMail").innerHTML;                  // console.log(turma);  console.log(mail);
-                      //Exibir animação de espera
-                      notificacao('animacao',['https://cdn.pixabay.com/animation/2023/08/15/07/22/07-22-02-443_512.gif',250,15]);
-                      //////////////Deixar o mouse em carregamento até voltar a correção///////////////
-                      //document.getElementById("questaoEmAula").style.cursor = "wait";
-                  console.log("variaveis do " + assuntoID + ": \n","resposta: "+resposta+"\nrow_al: "+row_al+"\nvariaveis: "+variaveis)
-                      //////////////ENVIAR RESPOSTAS PARA CORREÇÃO///////////////
-                      //google.script.run.withSuccessHandler
+                        case "desatualizada":
+                          notificacao('aviso',['Atualização de questão!','As questões mudaram e serão recarregadas. Este envio não foi contado.',8]);
+                          atualizarProvOn();
+                        break;
 
-/* 
+                        case "esgotado":
+                          bloquearAssuntoProvOn(tabela);
+                          notificacao('aviso',['Envios encerrados','Este assunto já usou todos os envios.',8]);
+                        break;
 
+                        case "encerrada":
+                          notificacao('aviso',['O prazo de envio expirou','',10]);
+                          document.getElementById("perguntaAula").classList.add("encerradaProvOn");
+                        break;
 
-console.log(row_al,resposta,variaveis)
-
-    row_al=9//,respostas="⦅01🠚id{Q}🠖60,94736⦆",variaveis="⦅01🠚SS🠖19,3⦆⦅01🠚tt🠖19⦆",assunto="AssuntoI(1,5)";
-    variaveis = '⦅01🠚SS🠖19,3⦆⦅01🠚tt🠖19⦆⦅02🠚a1🠖"pizza"⦆⦅02🠚a2🠖"cilíndrica"⦆⦅02🠚b1🠖"galo"⦆⦅02🠚b2🠖""⦆⦅02🠚b3🠖"3"⦆⦅02🠚c1🠖"2"⦆';
-    resposta = '⦅01🠚id{Q}🠖60,947368421⦆⦅02🠚id{e}🠖"false"⦆⦅02🠚id{d}🠖"true"⦆⦅02🠚id{c}🠖"false"⦆⦅02🠚id{b}🠖"false"⦆⦅02🠚id{a}🠖"false"⦆';
-
-console.log(row_al,resposta,variaveis)
-
- */
-
-
-
-
-
-
-                      enviarArray(function(feedback){         // alert("Tamanho: "+feedback[2].length);
-console.log("feedback: ",feedback)
-                          if(feedback){
-                            ////////////////////////////////////////COLORIR COM FEEDBACK//////////////////////////////////////
-                          feedback[1].forEach(       
-                            function(fb,i){     
-                              for(let j=0;j<fb[2].length;j++){
-                                console.log("ID: ",numerosQuestResp[i]+"🠚id{"+fb[2][j][0]+"}")// alert("fb[1]: "+fb[1]); 
-                                console.log("Resultado: ",fb[2][j][1])// alert("fb[1]: "+fb[1]); 
-                                let elemColor = document.getElementById(numerosQuestResp[i]+"🠚id{"+fb[2][j][0]+"}"); 
-                                 console.log("Elemento a colorir: ",elemColor.outerHTML)
-                                switch (fb[2][j][1]) { 
-                                      case "✅":  
-                                        elemColor.style.background = "#dbffaf";
-                                      break;
-                                      case "❌": 
-                                        elemColor.style.background = "#ffcccc";
-                                      break;
-                                      default: 
-                                        elemColor.style.background = "rgba(255, 255, 255, 0.8)";
-                                      break;
-                                }
-                              }
-                            }
-                          )
-                  		
-                          var nota = Math.round(100*Math.max(0,feedback[0])/feedback[1]), 
-                          nCarimbosProvOn = parseFloat(document.getElementById('asnotas').getAttribute("nCarimbosProvOn").replace(",",".")); 
-                  
-                          var acerto = document.getElementById("notaProvOn").innerHTML = nota + "% da questão = " + Math.floor((nCarimbosProvOn * nota/100) * 2) / 2 + " carimbo(s).";   //Esse 1.5 tem que vir da planilha
-                  
-                  			
-                          if (nota == 100) {  notificacao('aviso',['Mandou bem!!!','',1]);  } 
-                          else {  
-                                notificacao('aviso',['Alguma coisa deu errado!!!','Você poderá reenviar a atividade, sendo que a cada novo envio a pontuação limite será reduzida em 20%.',20]);
-                          }
-                  
-                          document.getElementById("questaoEmAula").style.cursor = "pointer";
-                          }
-                          else{
-                            notificacao('aviso',['O prazo de envio expirou','',10]);
-                            document.getElementById("perguntaAula").setAttribute("style","padding: 16px; text-align: left; pointer-events: none; opacity: 0.2;")
-                          }
-                      }).corrigirProvOn(row_al,resposta,variaveis,assuntoID);
-                  
-                  
-                  
-                  }
-                  
+                        default:
+                          notificacao('aviso',['Envio não registrado', retorno.mensagem || 'Tente de novo.',10]);
+                        break;
+                      }
+                    }).corrigirProvOn(row_al,resposta,tabela.dataset.chave,tabela.dataset.t);
+                }
+              
               ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
               ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
               ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
