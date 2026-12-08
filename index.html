@@ -671,23 +671,55 @@
           .cabecalhoProvOn{
               display: flex;
               flex-wrap: wrap;
-              align-items: flex-start;
+              align-items: center;
               justify-content: space-between;
-              gap: 12px 24px;
+              gap: 10px 24px;
               padding-bottom: 14px;
               border-bottom: 2px solid var(--madeira);
           }
 
           .cabecalhoProvOn h1{
+              display: inline-block;
+              vertical-align: middle;
               font-size: 1.7em;
               line-height: 1.2;
               color: var(--areia);
           }
 
-          .subtituloProvOn{
-              margin-top: 4px;
+          .quadroProvOn .information{
+              float: none;
+              vertical-align: middle;
+              margin-left: 6px;
+          }
+
+          .quadroProvOn .information .informationtext{
+              z-index: 10;
+              line-height: 1.45;
+          }
+
+          .metasProvOn{
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              gap: 8px;
+          }
+
+          .auxilioProvOn{
+              flex: 1 0 100%;
               font-size: .86em;
               color: var(--giz-suave);
+          }
+
+          .auxilioProvOn b{
+              color: var(--giz);
+          }
+
+          .linhaAuxilioProvOn{
+              line-height: 1.9;
+          }
+
+          .linhaAuxilioProvOn + .linhaAuxilioProvOn{
+              margin-top: 2px;
           }
 
           /* Prazo: fica vermelho nos últimos 30 segundos */
@@ -864,7 +896,12 @@
               font-family: inherit;
               font-size: .9em;
               opacity: 1;
-              -webkit-text-fill-color: #1c2b2b;
+          }
+
+          #perguntaAula .inputesProvOn::placeholder{
+              color: #d5d5d5;
+              -webkit-text-fill-color: #d5d5d5;
+              opacity: 1;
           }
 
           #perguntaAula .tableProvOn input:invalid+b:before{ color: #f2dc8c; }
@@ -902,6 +939,7 @@
           /* Celular */
           @media (max-width: 600px){
               .quadroProvOn{ font-size: 16px; border-radius: 8px; }
+              .quadroProvOn .information .informationtext{ left: -60px; margin-left: 0; width: calc(100vw - 70px); }
               .prazoProvOn{ white-space: normal; }
               #perguntaAula .tableProvOn th{ grid-template-columns: minmax(0, 1fr); }
               #perguntaAula .tableProvOn th>button{ width: 100%; white-space: normal; }
@@ -1011,6 +1049,9 @@
       </style>
       <meta charset="UTF-8">
       <title>Avaliações de física</title>
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+      <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+      <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="if(typeof renderMathProvOn==='function')renderMathProvOn()"></script>
       <script src="https://www.youtube.com/iframe_api"></script>  <!-- Chama a API do youtube   -->
    </head>
    <body>
@@ -1752,9 +1793,18 @@
                       <div class="cabecalhoProvOn">
                         <div>
                           <h1>Prova</h1>
-                          <div class="subtituloProvOn">Valor: 0 a ` + a.peso + (a.dados ? ` · Dados: ` + a.dados.replace(/\.pptx/,"") : "") + `</div>
+                          <div class="information" id="informProvOn">❔<span class="informationtext">
+                            ➱ Cada assunto possui envio independente e limite de tentativas durante o prazo, valendo a nota do último envio realizado.<hr>➱ Permaneça nesta página durante a resolução: sair da aba ou janela altera automaticamente os dados das questões dos assuntos ainda abertos.<hr>➱ Após enviar um assunto, itens com retorno visual ficam destacados em verde (certo) ou vermelho (errado), e os demais são contabilizados em "Itens sem cor".<hr>➱ A correção será automática, então atentem à unidade solicitada e realizem os cálculos de forma a obterem valores com boa precisão e possíveis arredondamentos apenas para o valor final.<hr>➱ Quando não especificado um formato para as respostas elas devem ser estritamente numéricas e digitadas "sem a unidade", utilizando "vírgula" como separador decimal (Ex.: 2,99).<hr>➱ Valores em notação científica deverão ser expressos no formato eletrônico. (Ex.: 2,99E+8 em lugar de: 2,99x10⁸).<hr>➱ Quaisquer problemas de submissão devem ser informados em tempo hábil antes do fim do prazo.
+                          </span></div>
                         </div>
-                        <div id="prazoProvOn" class="prazoProvOn">Envio até ` + new Date(a.prazo).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}) + `<span id="faltamProvOn"></span></div>
+                        <div class="metasProvOn">
+                          <div class="prazoProvOn">Valor: 0 a ` + a.peso + `</div>
+                          <div id="prazoProvOn" class="prazoProvOn">Envio até ` + new Date(a.prazo).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}) + `<span id="faltamProvOn"></span></div>
+                        </div>
+                        <div id="blocoAuxilioProvOn" class="auxilioProvOn"` + ((a.dados || a.formulas) ? "" : ` style="display:none"`) + `>
+                          <div id="blocoDadosProvOn" class="linhaAuxilioProvOn"` + (a.dados ? "" : ` style="display:none"`) + `><b>Dados:</b> <span id="dadosPerg"></span></div>
+                          <div id="blocoFormulasProvOn" class="linhaAuxilioProvOn"` + (a.formulas ? "" : ` style="display:none"`) + `><b>Fórmulas:</b> <span id="formulas"></span></div>
+                        </div>
                       </div>
                       <div id="notaProvOn" class="notasProvOn"></div>
                       <div class="avisoProvOn">⚠️ Ao sair da página, as questões serão alteradas.` + (a.simulavel ? `<button type="button" onclick="atualizarProvOn(true)">Simular saída</button>` : "") + `</div>
@@ -1763,10 +1813,11 @@
                       `;
 
                     preencherProvOn(a);
+                    if(a.trocou){ notificacao('aviso',['Atualização de questão!','As questões foram alteradas porque você deixou a página.',5]); }
 
                     //Destaca o prazo faltando 30 segundos para o final
                     var prazoProvOn = document.getElementById('prazoProvOn'), faltamProvOn = document.getElementById('faltamProvOn');
-                    var prazo = new Date(a.prazo), prazoMenos30 = new Date(prazo.getTime() - 30 * 1000);
+                    var abertura = a.abertura ? new Date(a.abertura) : null, prazo = new Date(a.prazo), prazoMenos30 = new Date(prazo.getTime() - 30 * 1000);
 
                     setInterval(function() {
                       var now = new Date();
@@ -1782,9 +1833,11 @@
                     var saiuEm = 0;
                     document.addEventListener('visibilitychange', function() {
                       if(document.hidden){ saiuEm = Date.now(); return; }
+                      if(!saiuEm) return;
                       var tempoFora = (Date.now() - saiuEm)/1000;
                       saiuEm = 0;
-                      if(tempoFora > SEGUNDOS_FORA_PROVON && new Date() < prazo){ atualizarProvOn(); }
+                      var agora = new Date();
+                      if(tempoFora > SEGUNDOS_FORA_PROVON && (!abertura || agora >= abertura) && agora < prazo){ atualizarProvOn(); }
                     });
 
                     ////////////////////Impede que a página recarregue//////////////////////
@@ -1796,8 +1849,42 @@
 
 
 
+              function renderMathProvOn(){
+                    if(typeof renderMathInElement === 'undefined') return;
+                    ['dadosPerg', 'formulas'].forEach(function(id){
+                      var el = document.getElementById(id);
+                      if(!el) return;
+                      if(el.dataset.raw !== undefined) el.innerHTML = el.dataset.raw;
+                      renderMathInElement(el, {
+                        delimiters: [
+                          {left: '$$', right: '$$', display: true},
+                          {left: '$', right: '$', display: false},
+                          {left: '\\(', right: '\\)', display: false},
+                          {left: '\\[', right: '\\]', display: true}
+                        ],
+                        throwOnError: false
+                      });
+                    });
+                }
+
               //Monta as tabelas e devolve a cada assunto o estado salvo na planilha
               function preencherProvOn(a){
+                    var dadosPerg = document.getElementById('dadosPerg'), blocoDados = document.getElementById('blocoDadosProvOn'),
+                        formulasEl = document.getElementById('formulas'), blocoFormulas = document.getElementById('blocoFormulasProvOn'),
+                        blocoAuxilio = document.getElementById('blocoAuxilioProvOn');
+                    if(dadosPerg && blocoDados && formulasEl && blocoFormulas && blocoAuxilio){
+                      var txtDados = String(a.dados || "").replace(/\.pptx/,""),
+                          txtFormulas = String(a.formulas || "");
+                      blocoDados.style.display = txtDados ? "" : "none";
+                      blocoFormulas.style.display = txtFormulas ? "" : "none";
+                      blocoAuxilio.style.display = (txtDados || txtFormulas) ? "" : "none";
+                      dadosPerg.dataset.raw = txtDados;
+                      dadosPerg.innerHTML = txtDados;
+                      formulasEl.dataset.raw = txtFormulas;
+                      formulasEl.innerHTML = txtFormulas;
+                      renderMathProvOn();
+                    }
+
                     document.getElementById('perguntaAula').innerHTML = a.assuntos.map(function(assunto){ return assunto.html; }).join("");
                     exibirNotasProvOn(a.textoNotas);
 
@@ -1878,14 +1965,23 @@
 
 
 
+              var atualizandoProvOnAte = 0;
+
               function atualizarProvOn(simularSaida){
+                    if(Date.now() < atualizandoProvOnAte) return;
+                    atualizandoProvOnAte = Date.now() + 16000;
                     var row_al = parseInt(document.getElementById("armazem").getAttribute("row_al"));
 
+                    notificacao('animacao',['https://cdn.pixabay.com/animation/2023/08/15/07/22/07-22-02-443_512.gif',250,15]);
+
                     enviarArray(function(m){
+                      atualizandoProvOnAte = 0;
+                      document.body.style.cursor = "auto";
                       if(m){
                         preencherProvOn(m);
                         if(m.trocou){ notificacao('aviso',['Atualização de questão!','As questões foram alteradas porque você deixou a página.',5]); }
                         else if(m.professor){ notificacao('aviso',['Visualização do professor','Sair da página não altera os valores deste aluno.',5]); }
+                        else{ notificacao('cancelar'); }
                       }else{
                         notificacao('aviso',['O prazo de envio expirou','',10]);
                         document.getElementById("perguntaAula").classList.add("encerradaProvOn");
