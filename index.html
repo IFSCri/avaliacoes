@@ -1915,7 +1915,7 @@
                             } 
                             else { ///////////// Exibe os dados retornados pelo GAS se der errado./////////
                                 mensagemRespostaDiv.innerHTML = `Erro: ${data.message || 'Ocorreu um problema ao processar a resposta.'}`;
-                                //console.log(`Erro: ${data.message || 'Ocorreu um problema ao processar a resposta.'}`);
+                                throw new Error(data.message || 'Ocorreu um problema ao processar a resposta.');
                             }
                         })
                         .catch(error => {  /////////////Exibe erros se caso nem envie/////////////
@@ -1968,8 +1968,18 @@
 
                           }
                           else{
-                            alert('Houve um erro no processamento\nRepita a ação')
-                            usarLinkReserva = true;  // função ainda não carregada: notificacao('aviso',['Houve um erro no processamento!','Repita a ação',5])
+                            usarLinkReserva = true;
+                            document.body.style.cursor = "auto";
+                            if (typeof window._aoFalharRedeProjetorProvOn === "function" && document.getElementById("telaCodigoProfessorProvOn")) {
+                              window._aoFalharRedeProjetorProvOn();
+                              return;
+                            }
+                            if (typeof recuperarEstadoErroEnvioProvOn === "function") {
+                              recuperarEstadoErroEnvioProvOn();
+                            }
+                            if (typeof notificacao === "function") {
+                              notificacao('aviso', ['Houve um erro no processamento!', 'Verifique sua conexão e repita a ação.', 6]);
+                            }
                           }
                         });
                   
@@ -2762,6 +2772,37 @@
 
               var atualizandoProvOnAte = 0;
 
+              function recuperarEstadoErroEnvioProvOn(){
+                    atualizandoProvOnAte = 0;
+                    if(!sessaoProvOn || !sessaoProvOn.ativa) return;
+
+                    if(sessaoProvOn.validandoCodigo){
+                      sessaoProvOn.validandoCodigo = false;
+                      var btnIni = document.getElementById('btnIniciarProvaProvOn'),
+                          errIni = document.getElementById('erroCodigoEntradaProvOn');
+                      if(btnIni){ btnIni.disabled = false; btnIni.textContent = "Iniciar prova"; }
+                      if(errIni){ errIni.style.color = "#ff9d9d"; errIni.textContent = "Falha de conexão. Verifique a internet e tente novamente."; }
+                    }
+
+                    document.querySelectorAll('#perguntaAula table.tableProvOn:not(.encerradoProvOn) th button').forEach(function(b){
+                      b.disabled = false;
+                    });
+
+                    if(!sessaoProvOn.entregue){
+                      var btnRodape = document.getElementById('btnEntregarProvOn'),
+                          btnConf = document.getElementById('btnConfirmarEntregaProvOn'),
+                          btnVolt = document.getElementById('btnVoltarEntregaProvOn'),
+                          errEnt = document.getElementById('erroCodigoEntregaProvOn');
+                      if(btnRodape) btnRodape.disabled = false;
+                      if(btnConf){ btnConf.disabled = false; btnConf.textContent = "Estou ciente, entregar prova"; }
+                      if(btnVolt) btnVolt.disabled = false;
+                      if(errEnt && errEnt.textContent.indexOf("Validando") === 0){
+                        errEnt.style.color = "#ff9d9d";
+                        errEnt.textContent = "Falha de conexão no envio. Verifique a internet e tente novamente.";
+                      }
+                    }
+                }
+
               function atualizarProvOn(simularSaida){
                     if(Date.now() < atualizandoProvOnAte) return;
                     atualizandoProvOnAte = Date.now() + 16000;
@@ -2930,7 +2971,7 @@
                         aplicarEstadoEntregueProvOn(retorno.textoNotas);
                         abrirModalProvOn(
                           '<h2>Prova entregue!</h2>' +
-                          '<p>Sua entrega foi registrada com sucesso.</p>' +
+                          '<p>Sua entrega foi registrada com sucesso e uma cópia da prova com suas respostas foi enviada para o seu e-mail.</p>' +
                           '<p>O professor irá conferir as notas da prova e, após confirmá-las, fará o cadastro no sistema de notas.</p>' +
                           '<div class="acoesOverlayProvOn">' +
                             '<button type="button" class="btnPrimarioProvOn" onclick="fecharModalProvOn()">Fechar</button>' +
@@ -2993,6 +3034,11 @@
                     document.body.appendChild(painel);
 
                     var estadoProjetor = { codigos: {}, offsetMs: 0, ativo: false, buscando: false };
+                    window._aoFalharRedeProjetorProvOn = function(){
+                      estadoProjetor.buscando = false;
+                      var rodape = document.getElementById('rodapeProjetorProvOn');
+                      if(rodape && !estadoProjetor.ativo) rodape.textContent = "Sem conexão no momento. Tentando reconectar automaticamente...";
+                    };
 
                     function buscarCodigosServidor(){
                       if(estadoProjetor.buscando) return;
