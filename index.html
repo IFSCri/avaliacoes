@@ -722,6 +722,36 @@
               margin-top: 2px;
           }
 
+          .itemAuxilioProvOn[data-dica]{
+              border-bottom: 1px dotted rgba(243, 239, 226, .38);
+              border-radius: 3px;
+              padding: 0 2px 1px;
+              cursor: help;
+              transition: background-color .15s;
+          }
+
+          .itemAuxilioProvOn[data-dica]:hover{
+              background: rgba(239, 216, 170, .15);
+          }
+
+          .dicaFlutuanteProvOn{
+              position: fixed;
+              z-index: 120;
+              max-width: min(340px, calc(100vw - 20px));
+              padding: 5px 10px;
+              border: 1px solid var(--madeira);
+              border-radius: 6px;
+              background: #172424;
+              box-shadow: 0 6px 18px rgba(0, 0, 0, .45);
+              color: var(--areia);
+              font-family: "Segoe UI", Roboto, Arial, sans-serif;
+              font-size: 12.5px;
+              font-weight: 600;
+              line-height: 1.35;
+              pointer-events: none;
+              display: none;
+          }
+
           /* Prazo: fica vermelho nos últimos 30 segundos */
           .prazoProvOn{
               padding: 6px 12px;
@@ -936,6 +966,369 @@
               background: rgba(0, 0, 0, .12);
           }
 
+          /* Rodapé de entrega da prova */
+          .rodapeEntregaProvOn{
+              display: flex;
+              justify-content: flex-end;
+              margin-top: 8px;
+              padding-top: 16px;
+              border-top: 2px solid var(--madeira);
+          }
+
+          .btnEntregarProvOn{
+              padding: 11px 24px;
+              border: 1px solid var(--areia);
+              border-radius: 8px;
+              background: #355e3b;
+              color: #f7f3e6;
+              font-family: inherit;
+              font-size: .95em;
+              font-weight: 700;
+              cursor: pointer;
+              transition: .18s;
+          }
+
+          .btnEntregarProvOn:hover:not(:disabled){
+              background: #43774b;
+          }
+
+          .btnEntregarProvOn:disabled{
+              border-color: var(--linha);
+              background: rgba(0, 0, 0, .22);
+              color: var(--giz-suave);
+              cursor: default;
+          }
+
+          /* Bloqueio de tela cheia (somente quando há ProvOn ativa para a turma) */
+          body.provOnExigeTelaCheia{
+              overflow: hidden !important;
+          }
+
+          body.provOnExigeTelaCheia #asnotas,
+          body.provOnExigeTelaCheia #avaliacaoAberta{
+              visibility: hidden !important;
+              pointer-events: none !important;
+          }
+
+          body.provOnExigeTelaCheia #alerta,
+          body.provOnExigeTelaCheia #alerta *{
+              visibility: visible !important;
+              pointer-events: auto !important;
+          }
+
+          .bloqueioTelaCheiaProvOn{
+              position: fixed;
+              inset: 0;
+              z-index: 95;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              padding: 20px;
+              background: #111c1c;
+              color: #f3efe2;
+              font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+          }
+
+          .cartaoOverlayProvOn{
+              width: 100%;
+              max-width: 520px;
+              padding: 26px 28px;
+              border: 1px solid #bda27e;
+              border-radius: 14px;
+              background: #1c2e2e;
+              box-shadow: 0 14px 36px rgba(0, 0, 0, .5);
+              color: #f3efe2;
+              text-align: left;
+              line-height: 1.5;
+          }
+
+          .cartaoOverlayProvOn h2{
+              margin-bottom: 10px;
+              color: #efd8aa;
+              font-size: 1.35em;
+              line-height: 1.25;
+          }
+
+          .cartaoOverlayProvOn p{
+              margin-bottom: 12px;
+              color: #d6dfd9;
+              font-size: .96em;
+          }
+
+          .listaModalProvOn{
+              margin: 10px 0 16px;
+              padding-left: 20px;
+              color: #f3efe2;
+              font-size: .95em;
+          }
+
+          .listaModalProvOn li{
+              margin-bottom: 8px;
+          }
+
+          .acoesOverlayProvOn{
+              display: flex;
+              flex-wrap: wrap;
+              justify-content: flex-end;
+              gap: 10px;
+              margin-top: 18px;
+          }
+
+          .blocoCodigoProvOn{
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              justify-content: space-between;
+              gap: 10px 14px;
+              margin-top: 14px;
+              padding: 12px 14px;
+              border: 1px solid rgba(239, 216, 170, .35);
+              border-radius: 10px;
+              background: rgba(0, 0, 0, .24);
+          }
+
+          .blocoCodigoProvOn label{
+              margin: 0;
+              color: #efd8aa;
+              font-size: .95em;
+              font-weight: 700;
+          }
+
+          .inputCodigoProvOn{
+              width: 96px;
+              padding: 8px 10px;
+              border: 2px solid #bda27e;
+              border-radius: 8px;
+              background: #f7f3e6;
+              color: #1c2b2b;
+              font-family: Consolas, "Courier New", monospace;
+              font-size: 1.45em;
+              font-weight: 800;
+              letter-spacing: .16em;
+              text-align: center;
+              text-transform: uppercase;
+          }
+
+          .inputCodigoProvOn:focus{
+              outline: 2px solid #efd8aa;
+              outline-offset: 1px;
+          }
+
+          .erroCodigoProvOn{
+              min-height: 18px;
+              margin-top: 8px;
+              color: #ff9d9d;
+              font-size: .88em;
+              font-weight: 600;
+          }
+
+          /* Segunda tela do professor: ?tela=2&aba=codigo */
+          .telaCodigoProfessorProvOn{
+              position: fixed;
+              inset: 0;
+              z-index: 200;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: space-evenly;
+              padding: clamp(16px, 3vmin, 40px);
+              background: radial-gradient(circle at 50% 35%, #203838 0%, #111d1d 75%);
+              color: #f3efe2;
+              font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+              text-align: center;
+              user-select: none;
+          }
+
+          .rotuloProjetorProvOn{
+              color: #b9c7bd;
+              font-size: clamp(1rem, 2.2vmin, 1.6rem);
+              font-weight: 700;
+              letter-spacing: .14em;
+              text-transform: uppercase;
+          }
+
+          .linkGiganteProjetorProvOn{
+              margin-top: 6px;
+              padding: .18em .5em;
+              border: 2px solid rgba(239, 216, 170, .45);
+              border-radius: 16px;
+              background: rgba(0, 0, 0, .28);
+              color: #efd8aa;
+              font-family: Consolas, "Courier New", monospace;
+              font-size: clamp(2rem, 6.4vw, 5.6rem);
+              font-weight: 800;
+              letter-spacing: .02em;
+              line-height: 1.15;
+              user-select: text;
+          }
+
+          .anelCodigoWrapProvOn{
+              position: relative;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              width: clamp(230px, 38vmin, 390px);
+              height: clamp(230px, 38vmin, 390px);
+              margin-top: 10px;
+          }
+
+          .anelCodigoSvgProvOn{
+              width: 100%;
+              height: 100%;
+              transform: rotate(-90deg);
+          }
+
+          .anelCodigoTrilhaProvOn{
+              fill: rgba(0, 0, 0, .28);
+              stroke: rgba(243, 239, 226, .14);
+              stroke-width: 14;
+          }
+
+          .anelCodigoProgressoProvOn{
+              fill: none;
+              stroke: #7bd88f;
+              stroke-width: 14;
+              stroke-linecap: round;
+              transition: stroke .3s ease;
+          }
+
+          .mioloCodigoProjetorProvOn{
+              position: absolute;
+              inset: 0;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+          }
+
+          .codigoGiganteProjetorProvOn{
+              color: #ffffff;
+              font-family: Consolas, "Courier New", monospace;
+              font-size: clamp(4.6rem, 15vmin, 10rem);
+              font-weight: 900;
+              letter-spacing: .08em;
+              line-height: 1;
+              text-shadow: 0 4px 20px rgba(0, 0, 0, .45);
+          }
+
+          .segundosCodigoProjetorProvOn{
+              margin-top: 8px;
+              color: #b9c7bd;
+              font-size: clamp(.95rem, 2.2vmin, 1.45rem);
+              font-weight: 600;
+              font-variant-numeric: tabular-nums;
+          }
+
+          .rodapeProjetorProvOn{
+              color: #b9c7bd;
+              font-size: clamp(.9rem, 1.9vmin, 1.25rem);
+          }
+
+          .btnTelaCheiaProjetorProvOn{
+              position: fixed;
+              top: 16px;
+              right: 18px;
+              padding: 7px 14px;
+              border: 1px solid rgba(239, 216, 170, .35);
+              border-radius: 8px;
+              background: rgba(0, 0, 0, .3);
+              color: #efd8aa;
+              font-family: inherit;
+              font-size: 13px;
+              font-weight: 600;
+              cursor: pointer;
+          }
+
+          .btnPrimarioProvOn{
+              padding: 10px 20px;
+              border: none;
+              border-radius: 8px;
+              background: #efd8aa;
+              color: #2b1c0c;
+              font-family: inherit;
+              font-size: .95em;
+              font-weight: 700;
+              cursor: pointer;
+              transition: .18s;
+          }
+
+          .btnPrimarioProvOn:hover{
+              background: #fff0cc;
+          }
+
+          .btnSecundarioProvOn{
+              padding: 10px 16px;
+              border: 1px solid rgba(243, 239, 226, .28);
+              border-radius: 8px;
+              background: transparent;
+              color: #d6dfd9;
+              font-family: inherit;
+              font-size: .9em;
+              cursor: pointer;
+              transition: .18s;
+          }
+
+          .btnSecundarioProvOn:hover{
+              border-color: #efd8aa;
+              color: #efd8aa;
+          }
+
+          .modalProvOn{
+              position: fixed;
+              inset: 0;
+              z-index: 98;
+              display: none;
+              align-items: center;
+              justify-content: center;
+              padding: 20px;
+              background: rgba(0, 0, 0, .62);
+              font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+          }
+
+          /* Alerta visual e contador discreto nos últimos 5 minutos */
+          body.retaFinalProvOn,
+          body.retaFinalProvOn .sidenav{
+              background-color: #261210 !important;
+              transition: background-color .8s ease;
+          }
+
+          body.retaFinalProvOn .quadroProvOn{
+              background: #2e1916;
+              border-color: #e08a5c;
+              transition: background-color .8s ease, border-color .8s ease;
+          }
+
+          body.retaFinalProvOn #perguntaAula .tableProvOn{
+              background: #39211e;
+              transition: background-color .8s ease;
+          }
+
+          .contador5MinProvOn{
+              position: fixed;
+              right: 18px;
+              bottom: 16px;
+              z-index: 90;
+              display: none;
+              padding: 6px 13px;
+              border: 1px solid rgba(255, 168, 130, .55);
+              border-radius: 999px;
+              background: rgba(46, 18, 15, .9);
+              box-shadow: 0 4px 14px rgba(0, 0, 0, .4);
+              color: #ffd9c7;
+              font-family: "Segoe UI", Roboto, Arial, sans-serif;
+              font-size: 13px;
+              font-weight: 600;
+              font-variant-numeric: tabular-nums;
+              pointer-events: none;
+          }
+
+          .contador5MinProvOn.urgente30sProvOn{
+              background: #7a1f1f;
+              border-color: #ff8a80;
+              color: #fff;
+              animation: blinking .5s infinite alternate;
+          }
+
           /* Celular */
           @media (max-width: 600px){
               .quadroProvOn{ font-size: 16px; border-radius: 8px; }
@@ -943,6 +1336,7 @@
               .prazoProvOn{ white-space: normal; }
               #perguntaAula .tableProvOn th{ grid-template-columns: minmax(0, 1fr); }
               #perguntaAula .tableProvOn th>button{ width: 100%; white-space: normal; }
+              .rodapeEntregaProvOn .btnEntregarProvOn{ width: 100%; }
               #perguntaAula .tableProvOn td img{ float: none; max-width: 100%; height: auto !important; margin: 8px auto; }
           }
 
@@ -1247,6 +1641,15 @@
                   
                   
                   function inicio() { 
+                  const paramsUrlInicio = new URLSearchParams(window.location.search);
+                  if (paramsUrlInicio.get("tela") === "2" && paramsUrlInicio.get("aba") === "codigo") {
+                    if (document.readyState === "loading") {
+                      window.addEventListener("DOMContentLoaded", function(){ iniciarTelaCodigoProfessorProvOn(); });
+                    } else {
+                      setTimeout(function(){ iniciarTelaCodigoProfessorProvOn(); }, 0);
+                    }
+                    return;
+                  }
                   
                   //console.log("autenticador: "+ localStorage.getItem('autenticador')+"\ntoken: "+ localStorage.getItem('google_credential'))
                   
@@ -1288,6 +1691,11 @@
                   
                   
                   function sair(){
+                  if(typeof desativarProvOn === "function") desativarProvOn(true);
+                  var qeaSair = document.getElementById("questaoEmAula");
+                  if(qeaSair) qeaSair.outerHTML = '<div id="questaoEmAula"></div>';
+                  if(typeof notificacao === "function") notificacao('cancelar');
+                  document.body.style.cursor = "auto";
                   localStorage.removeItem("autenticador");
                   localStorage.removeItem("google_credential");
                   document.getElementById("deixarSessao").style.display = "none";
@@ -1330,6 +1738,7 @@
                   if (tabelaDados_QEA_provOn[7]){      console.log("QEA",tabelaDados_QEA_provOn[7][1])  
                     switch (tabelaDados_QEA_provOn[7][0]) {       
                       case "QEA":
+                        if(typeof desativarProvOn === "function") desativarProvOn(false);
                         iniciarQEA(tabelaDados_QEA_provOn[7][1][0]); 
                         manterTelaLigada(true);
                       break;
@@ -1344,6 +1753,8 @@
                         break;
                     }
                     // iniciarProvOn(tabelaDados_QEA_provOn[9]); manterTelaLigada(true);console.log(1)  
+                  }else if(typeof desativarProvOn === "function" && sessaoProvOn && sessaoProvOn.ativa){
+                    desativarProvOn(true);
                   }
                   
             
@@ -1467,7 +1878,7 @@
                   
                   
                                 
-                      const teste = (location.search.slice(1) == "teste") || usarLinkReserva, 
+                      const teste = (location.search.slice(1) == "teste") || (new URLSearchParams(location.search)).has("teste") || usarLinkReserva, 
                             back = (teste)?"https://script.google.com/macros/s/AKfycbxBz7h3pmIJll6C_YRgy3wmVz54kuy6cuajYwwSN1PjTSFp4Uo84xiAhT720_XhyMf4/exec":
                                           "https://script.google.com/macros/s/AKfycbyxJe1XqxJ_ospEDhlju8lYr_EsTIU7VOuQvLLBhyHoZfibA8HpwRd64XG149LQ9kUvfA/exec";
                                 // Para evitar problemas de cache limpando ele
@@ -1784,9 +2195,282 @@
               ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
               const SEGUNDOS_FORA_PROVON = 3;   //Tempo fora da página que troca os valores das questões
+              const CINCO_MIN_PROVON = 5 * 60 * 1000;
 
-              function iniciarProvOn(a){
-                    if(!a) return;
+              var sessaoProvOn = {
+                    ativa: false,
+                    carregada: false,
+                    codigoLiberado: false,
+                    validandoCodigo: false,
+                    entregue: false,
+                    chefe: false,
+                    linha: null,
+                    timerId: null,
+                    onVisibility: null,
+                    onKeydown: null,
+                    onFullscreen: null,
+                    onPointerOver: null,
+                    onPointerOut: null,
+                    trocouPendente: false,
+                    avisou5Min: false,
+                    dispensarTelaCheia: false
+              };
+
+              function escaparHtmlProvOn(txt){
+                    return String(txt || "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/'/g,"&#39;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+                }
+
+              function emTelaCheiaProvOn(){
+                    return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+                }
+
+              function desativarProvOn(sairTelaCheia){
+                    if(sessaoProvOn.timerId){ clearInterval(sessaoProvOn.timerId); sessaoProvOn.timerId = null; }
+                    if(sessaoProvOn.onVisibility){ document.removeEventListener('visibilitychange', sessaoProvOn.onVisibility); sessaoProvOn.onVisibility = null; }
+                    if(sessaoProvOn.onKeydown){ document.removeEventListener('keydown', sessaoProvOn.onKeydown); sessaoProvOn.onKeydown = null; }
+                    if(sessaoProvOn.onFullscreen){
+                      document.removeEventListener('fullscreenchange', sessaoProvOn.onFullscreen);
+                      document.removeEventListener('webkitfullscreenchange', sessaoProvOn.onFullscreen);
+                      sessaoProvOn.onFullscreen = null;
+                    }
+                    if(sessaoProvOn.onPointerOver){ document.removeEventListener('mouseover', sessaoProvOn.onPointerOver); sessaoProvOn.onPointerOver = null; }
+                    if(sessaoProvOn.onPointerOut){ document.removeEventListener('mouseout', sessaoProvOn.onPointerOut); sessaoProvOn.onPointerOut = null; }
+
+                    sessaoProvOn.ativa = false;
+                    sessaoProvOn.carregada = false;
+                    sessaoProvOn.codigoLiberado = false;
+                    sessaoProvOn.validandoCodigo = false;
+                    sessaoProvOn.entregue = false;
+                    sessaoProvOn.trocouPendente = false;
+                    sessaoProvOn.dispensarTelaCheia = false;
+
+                    document.body.classList.remove('provOnExigeTelaCheia', 'retaFinalProvOn');
+
+                    ['bloqueioTelaCheiaProvOn', 'modalProvOn', 'contador5MinProvOn', 'dicaFlutuanteProvOn'].forEach(function(id){
+                      var el = document.getElementById(id);
+                      if(el) el.remove();
+                    });
+
+                    if(sairTelaCheia){
+                      var qea = document.getElementById('questaoEmAula');
+                      if(qea) qea.outerHTML = '<div id="questaoEmAula"></div>';
+                      if(typeof manterTelaLigada === "function") manterTelaLigada(false);
+                      try{
+                        if(emTelaCheiaProvOn()){
+                          var sairFS = document.exitFullscreen || document.webkitExitFullscreen;
+                          if(sairFS) sairFS.call(document).catch(function(){});
+                        }
+                      }catch(e){}
+                    }
+                }
+
+              function urlTelaCodigoProvOn_(){
+                    return location.pathname + '?tela=2&aba=codigo' + ((new URLSearchParams(location.search)).has('teste') ? '&teste' : '');
+                }
+
+              function garantirAuxiliaresUIProvOn(){
+                    if(!document.getElementById('bloqueioTelaCheiaProvOn')){
+                      var linkChefe = sessaoProvOn.chefe
+                        ? '<a class="btnSecundarioProvOn" style="text-decoration:none;" href="' + urlTelaCodigoProvOn_() + '" target="_blank">🔑 Tela de código</a>'
+                        : '';
+                      var bloq = document.createElement('div');
+                      bloq.id = 'bloqueioTelaCheiaProvOn';
+                      bloq.className = 'bloqueioTelaCheiaProvOn';
+                      bloq.innerHTML =
+                        '<div class="cartaoOverlayProvOn">' +
+                          '<h2>Prova Online</h2>' +
+                          '<ul class="listaModalProvOn">' +
+                            '<li><b>Saída da página:</b> se sair da página, os dados das questões abertas são atualizados automaticamente.</li>' +
+                            '<li><b>Envio por assunto:</b> envie cada assunto pelo seu botão individual <i>"Enviar respostas"</i>.</li>' +
+                            '<li><b>Notas e lançamento:</b> a nota no feedback e na entrega sai na hora da prova, e depois o professor a coloca no sistema de notas.</li>' +
+                          '</ul>' +
+                          '<div class="blocoCodigoProvOn">' +
+                            '<label for="inputCodigoEntradaProvOn">Código exibido pelo professor:</label>' +
+                            '<input id="inputCodigoEntradaProvOn" class="inputCodigoProvOn" type="text" maxlength="2" autocomplete="off" spellcheck="false" placeholder="--" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,\'\')" onkeydown="if(event.key===\'Enter\')acionarIniciarProvaProvOn()">' +
+                          '</div>' +
+                          '<div id="erroCodigoEntradaProvOn" class="erroCodigoProvOn"></div>' +
+                          '<div class="acoesOverlayProvOn">' +
+                            '<button type="button" class="btnSecundarioProvOn" onclick="sair()">Sair da conta</button>' +
+                            linkChefe +
+                            '<button type="button" id="btnIniciarProvaProvOn" class="btnPrimarioProvOn" onclick="acionarIniciarProvaProvOn()">Iniciar prova</button>' +
+                          '</div>' +
+                        '</div>';
+                      document.body.appendChild(bloq);
+                    }
+
+                    if(!document.getElementById('modalProvOn')){
+                      var modal = document.createElement('div');
+                      modal.id = 'modalProvOn';
+                      modal.className = 'modalProvOn';
+                      modal.addEventListener('click', function(e){
+                        if(e.target === modal && modal.dataset.fecharFora === "1"){ fecharModalProvOn(); }
+                      });
+                      document.body.appendChild(modal);
+                    }
+
+                    if(!document.getElementById('contador5MinProvOn')){
+                      var cont = document.createElement('div');
+                      cont.id = 'contador5MinProvOn';
+                      cont.className = 'contador5MinProvOn';
+                      document.body.appendChild(cont);
+                    }
+
+                    if(!document.getElementById('dicaFlutuanteProvOn')){
+                      var dica = document.createElement('div');
+                      dica.id = 'dicaFlutuanteProvOn';
+                      dica.className = 'dicaFlutuanteProvOn';
+                      document.body.appendChild(dica);
+                    }
+                }
+
+              function abrirModalProvOn(htmlCartao, fecharFora){
+                    var modal = document.getElementById('modalProvOn');
+                    if(!modal) return;
+                    modal.dataset.fecharFora = fecharFora ? "1" : "0";
+                    modal.innerHTML = '<div class="cartaoOverlayProvOn">' + htmlCartao + '</div>';
+                    modal.style.display = 'flex';
+                }
+
+              function fecharModalProvOn(){
+                    var modal = document.getElementById('modalProvOn');
+                    if(modal) modal.style.display = 'none';
+                    if(sessaoProvOn.trocouPendente){
+                      sessaoProvOn.trocouPendente = false;
+                      notificacao('aviso',['Atualização de questão!','As questões foram alteradas porque você deixou a página.',5]);
+                    }
+                }
+
+              function atualizarBloqueioTelaCheiaProvOn(){
+                    if(!sessaoProvOn.ativa) return;
+                    var bloq = document.getElementById('bloqueioTelaCheiaProvOn');
+                    var emFS = emTelaCheiaProvOn() || sessaoProvOn.dispensarTelaCheia;
+
+                    //Se o aluno saiu da tela cheia após já ter liberado, exige digitar o código atual novamente para voltar
+                    if(!emFS && !sessaoProvOn.validandoCodigo && sessaoProvOn.codigoLiberado){
+                      sessaoProvOn.codigoLiberado = false;
+                      var inp = document.getElementById('inputCodigoEntradaProvOn'),
+                          err = document.getElementById('erroCodigoEntradaProvOn'),
+                          btn = document.getElementById('btnIniciarProvaProvOn');
+                      if(inp) inp.value = "";
+                      if(err) err.textContent = "";
+                      if(btn){ btn.disabled = false; btn.textContent = "Iniciar prova"; }
+                    }
+
+                    var liberado = emFS && sessaoProvOn.codigoLiberado && sessaoProvOn.carregada;
+
+                    if(liberado){
+                      document.body.classList.remove('provOnExigeTelaCheia');
+                      if(bloq) bloq.style.display = 'none';
+                      if(sessaoProvOn.trocouPendente){
+                        sessaoProvOn.trocouPendente = false;
+                        notificacao('aviso',['Atualização de questão!','As questões foram alteradas porque você deixou a página.',5]);
+                      }
+                    }else{
+                      document.body.classList.add('provOnExigeTelaCheia');
+                      if(bloq) bloq.style.display = 'flex';
+                      var dica = document.getElementById('dicaFlutuanteProvOn');
+                      if(dica) dica.style.display = 'none';
+                    }
+                }
+
+              function pedirTelaCheiaImediatoProvOn_(){
+                    if(emTelaCheiaProvOn()) return;
+                    var el = document.documentElement;
+                    var pedir = el.requestFullscreen || el.webkitRequestFullscreen;
+                    if(!pedir){
+                      sessaoProvOn.dispensarTelaCheia = true;
+                      return;
+                    }
+                    try{
+                      var prom = pedir.call(el);
+                      if(prom && typeof prom.catch === "function"){
+                        prom.catch(function(){
+                          if(!document.fullscreenEnabled && !document.webkitFullscreenEnabled){
+                            sessaoProvOn.dispensarTelaCheia = true;
+                          }
+                        });
+                      }
+                    }catch(e){
+                      if(!document.fullscreenEnabled && !document.webkitFullscreenEnabled){
+                        sessaoProvOn.dispensarTelaCheia = true;
+                      }
+                    }
+                }
+
+              function obterLinhaAlunoProvOn_(){
+                    if(Number.isInteger(sessaoProvOn.linha)) return sessaoProvOn.linha;
+                    var arm = document.getElementById("armazem");
+                    return arm ? parseInt(arm.getAttribute("row_al")) : 0;
+                }
+
+              function acionarIniciarProvaProvOn(){
+                    if(sessaoProvOn.validandoCodigo) return;
+                    var inp = document.getElementById('inputCodigoEntradaProvOn'),
+                        err = document.getElementById('erroCodigoEntradaProvOn'),
+                        btn = document.getElementById('btnIniciarProvaProvOn'),
+                        codigo = inp ? inp.value.trim().toUpperCase() : "";
+
+                    if(codigo.length !== 2){
+                      if(err){ err.style.color = "#ff9d9d"; err.textContent = "Digite o código de 2 caracteres exibido pelo professor."; }
+                      if(inp) inp.focus();
+                      return;
+                    }
+
+                    sessaoProvOn.validandoCodigo = true;
+                    if(btn){ btn.disabled = true; btn.textContent = "Validando..."; }
+                    if(err){ err.style.color = "#efd8aa"; err.textContent = "Validando código no servidor..."; }
+
+                    //Entra em tela cheia no próprio clique do botão, mantendo a prova oculta até o GAS validar o código
+                    pedirTelaCheiaImediatoProvOn_();
+
+                    var row_al = obterLinhaAlunoProvOn_();
+
+                    var falhaValidacao = function(msg, encerrada){
+                      sessaoProvOn.validandoCodigo = false;
+                      sessaoProvOn.codigoLiberado = false;
+                      if(btn){ btn.disabled = Boolean(encerrada); btn.textContent = "Iniciar prova"; }
+                      if(err){ err.style.color = "#ff9d9d"; err.textContent = msg; }
+                      if(inp && !encerrada){ inp.value = ""; inp.focus(); }
+                      atualizarBloqueioTelaCheiaProvOn();
+                    };
+
+                    if(!sessaoProvOn.carregada){
+                      enviarArray(function(retorno){
+                        if(retorno && retorno.status === "ok" && retorno.prova){
+                          sessaoProvOn.validandoCodigo = false;
+                          sessaoProvOn.codigoLiberado = true;
+                          if(btn){ btn.disabled = false; btn.textContent = "Iniciar prova"; }
+                          if(err) err.textContent = "";
+                          montarQuadroProvOn_(retorno.prova);
+                          atualizarBloqueioTelaCheiaProvOn();
+                        }else if(retorno && retorno.status === "encerrada"){
+                          falhaValidacao("O prazo da prova foi encerrado.", true);
+                        }else{
+                          falhaValidacao((retorno && retorno.mensagem) || "Código inválido ou expirado.");
+                        }
+                      }).abrirProvOnComCodigo(row_al, codigo);
+                    }else{
+                      enviarArray(function(retorno){
+                        if(retorno && retorno.status === "ok"){
+                          sessaoProvOn.validandoCodigo = false;
+                          sessaoProvOn.codigoLiberado = true;
+                          if(btn){ btn.disabled = false; btn.textContent = "Iniciar prova"; }
+                          if(err) err.textContent = "";
+                          atualizarBloqueioTelaCheiaProvOn();
+                        }else if(retorno && retorno.status === "encerrada"){
+                          falhaValidacao("O prazo da prova foi encerrado.", true);
+                        }else{
+                          falhaValidacao((retorno && retorno.mensagem) || "Código inválido ou expirado.");
+                        }
+                      }).validarCodigoProvOn(row_al, codigo);
+                    }
+                }
+
+              function montarQuadroProvOn_(a){
+                    sessaoProvOn.carregada = true;
+                    sessaoProvOn.entregue = Boolean(a.entregue);
+                    sessaoProvOn.trocouPendente = Boolean(a.trocou);
+                    if(Number.isInteger(a.linha)) sessaoProvOn.linha = a.linha;
 
                     document.getElementById('questaoEmAula').outerHTML =
                     `<div id="questaoEmAula" class="quadroProvOn">
@@ -1809,42 +2493,138 @@
                       <div id="notaProvOn" class="notasProvOn"></div>
                       <div class="avisoProvOn">⚠️ Ao sair da página, as questões serão alteradas.` + (a.simulavel ? `<button type="button" onclick="atualizarProvOn(true)">Simular saída</button>` : "") + `</div>
                       <div id="perguntaAula"></div>
+                      <div class="rodapeEntregaProvOn">
+                        <button type="button" id="btnEntregarProvOn" class="btnEntregarProvOn" onclick="iniciarEntregaProvOn()">Entregar prova</button>
+                      </div>
                     </div>
                       `;
 
-                    preencherProvOn(a);
-                    if(a.trocou){ notificacao('aviso',['Atualização de questão!','As questões foram alteradas porque você deixou a página.',5]); }
+                    var perguntaAulaEl = document.getElementById('perguntaAula');
+                    var marcarEdicaoAssunto = function(e){
+                      var tab = e.target && e.target.closest ? e.target.closest('table.tableProvOn') : null;
+                      if(tab && !tab.classList.contains('encerradoProvOn')){ tab.dataset.editado = "1"; }
+                    };
+                    perguntaAulaEl.addEventListener('input', marcarEdicaoAssunto);
+                    perguntaAulaEl.addEventListener('change', marcarEdicaoAssunto);
 
-                    //Destaca o prazo faltando 30 segundos para o final
-                    var prazoProvOn = document.getElementById('prazoProvOn'), faltamProvOn = document.getElementById('faltamProvOn');
+                    preencherProvOn(a);
+                }
+
+              function iniciarProvOn(a){
+                    if(!a) return;
+
+                    desativarProvOn(false);
+                    sessaoProvOn.ativa = true;
+                    sessaoProvOn.chefe = Boolean(a.chefe);
+                    sessaoProvOn.linha = Number.isInteger(a.linha) ? a.linha : null;
+                    sessaoProvOn.entregue = Boolean(a.entregue);
+                    sessaoProvOn.avisou5Min = false;
+                    sessaoProvOn.codigoLiberado = false;
+                    sessaoProvOn.carregada = false;
+
+                    garantirAuxiliaresUIProvOn();
+
+                    if(!a.bloqueadaCodigo && Array.isArray(a.assuntos)){
+                      montarQuadroProvOn_(a);
+                    }
+
+                    //Tooltips nos itens de Dados e Fórmulas
+                    sessaoProvOn.onPointerOver = function(e){
+                      var item = e.target && e.target.closest ? e.target.closest('.itemAuxilioProvOn[data-dica]') : null;
+                      var dica = document.getElementById('dicaFlutuanteProvOn');
+                      if(!item || !dica) return;
+                      var texto = item.getAttribute('data-dica');
+                      if(!texto) return;
+                      dica.textContent = texto;
+                      dica.style.display = 'block';
+                      var r = item.getBoundingClientRect(), dr = dica.getBoundingClientRect();
+                      var left = Math.max(8, Math.min(window.innerWidth - dr.width - 8, r.left + (r.width - dr.width)/2));
+                      var top = (r.top >= dr.height + 10) ? (r.top - dr.height - 7) : (r.bottom + 7);
+                      dica.style.left = left + 'px';
+                      dica.style.top = top + 'px';
+                    };
+                    sessaoProvOn.onPointerOut = function(e){
+                      var item = e.target && e.target.closest ? e.target.closest('.itemAuxilioProvOn[data-dica]') : null;
+                      if(!item) return;
+                      if(e.relatedTarget && item.contains(e.relatedTarget)) return;
+                      var dica = document.getElementById('dicaFlutuanteProvOn');
+                      if(dica) dica.style.display = 'none';
+                    };
+                    document.addEventListener('mouseover', sessaoProvOn.onPointerOver);
+                    document.addEventListener('mouseout', sessaoProvOn.onPointerOut);
+
+                    //Tela cheia obrigatória enquanto a prova estiver ativa
+                    sessaoProvOn.onFullscreen = atualizarBloqueioTelaCheiaProvOn;
+                    document.addEventListener('fullscreenchange', sessaoProvOn.onFullscreen);
+                    document.addEventListener('webkitfullscreenchange', sessaoProvOn.onFullscreen);
+                    atualizarBloqueioTelaCheiaProvOn();
+
+                    //Monitora últimos 5 minutos, últimos 30 segundos e encerramento do prazo
                     var abertura = a.abertura ? new Date(a.abertura) : null, prazo = new Date(a.prazo), prazoMenos30 = new Date(prazo.getTime() - 30 * 1000);
 
-                    setInterval(function() {
-                      var now = new Date();
-                      if(now < prazo && now > prazoMenos30){
-                        prazoProvOn.classList.add("urgenteProvOn");
-                        faltamProvOn.textContent = " · Faltam " + Math.ceil((prazo - now)/1000) + " s";
-                      }else if(now >= prazo){
-                        faltamProvOn.textContent = " · Prazo encerrado";
+                    sessaoProvOn.timerId = setInterval(function() {
+                      var now = new Date(), restanteMs = prazo - now;
+                      var cont5 = document.getElementById('contador5MinProvOn'),
+                          prazoProvOn = document.getElementById('prazoProvOn'),
+                          faltamProvOn = document.getElementById('faltamProvOn');
+
+                      if(sessaoProvOn.carregada && !sessaoProvOn.entregue && restanteMs > 0 && restanteMs <= CINCO_MIN_PROVON){
+                        document.body.classList.add("retaFinalProvOn");
+                        if(cont5){
+                          var totalSeg = Math.ceil(restanteMs / 1000),
+                              min = String(Math.floor(totalSeg / 60)).padStart(2, "0"),
+                              seg = String(totalSeg % 60).padStart(2, "0");
+                          cont5.textContent = "⏳ " + min + ":" + seg;
+                          cont5.style.display = "block";
+                          cont5.classList.toggle("urgente30sProvOn", now > prazoMenos30);
+                        }
+                        if(!sessaoProvOn.avisou5Min && !document.body.classList.contains('provOnExigeTelaCheia')){
+                          var alertaEl = document.getElementById('alerta'), modalEl = document.getElementById('modalProvOn');
+                          var ocupado = (alertaEl && alertaEl.style.display === 'block') || (modalEl && modalEl.style.display === 'flex');
+                          if(!ocupado){
+                            sessaoProvOn.avisou5Min = true;
+                            notificacao('aviso',['Atenção: faltam menos de 5 minutos!','O prazo da prova está terminando. Confira e envie os assuntos pendentes.',7]);
+                          }
+                        }
+                      }else if(sessaoProvOn.entregue){
+                        document.body.classList.remove("retaFinalProvOn");
+                        if(cont5) cont5.style.display = "none";
+                      }
+
+                      if(prazoProvOn && faltamProvOn){
+                        if(now < prazo && now > prazoMenos30 && !sessaoProvOn.entregue){
+                          prazoProvOn.classList.add("urgenteProvOn");
+                          faltamProvOn.textContent = " · Faltam " + Math.ceil((prazo - now)/1000) + " s";
+                        }else if(now >= prazo){
+                          faltamProvOn.textContent = " · Prazo encerrado";
+                          if(cont5 && sessaoProvOn.carregada && !sessaoProvOn.entregue){
+                            cont5.textContent = "⏳ 00:00 · Encerrado";
+                            cont5.style.display = "block";
+                            cont5.classList.remove("urgente30sProvOn");
+                          }
+                        }
                       }
                     }, 1000);
 
-                    //Troca os valores quando o aluno volta depois de ficar fora da página
+                    //Troca os valores quando o aluno volta depois de ficar fora da página (somente após a prova já estar aberta)
                     var saiuEm = 0;
-                    document.addEventListener('visibilitychange', function() {
+                    sessaoProvOn.onVisibility = function() {
+                      if(!sessaoProvOn.carregada) return;
                       if(document.hidden){ saiuEm = Date.now(); return; }
                       if(!saiuEm) return;
                       var tempoFora = (Date.now() - saiuEm)/1000;
                       saiuEm = 0;
                       var agora = new Date();
-                      if(tempoFora > SEGUNDOS_FORA_PROVON && (!abertura || agora >= abertura) && agora < prazo){ atualizarProvOn(); }
-                    });
+                      if(!sessaoProvOn.entregue && tempoFora > SEGUNDOS_FORA_PROVON && (!abertura || agora >= abertura) && agora < prazo){ atualizarProvOn(); }
+                    };
+                    document.addEventListener('visibilitychange', sessaoProvOn.onVisibility);
 
                     ////////////////////Impede que a página recarregue//////////////////////
-                    document.addEventListener("keydown", (e) => {
+                    sessaoProvOn.onKeydown = (e) => {
                       const recarregar =  e.key === "F5" || (e.ctrlKey && e.key.toLowerCase() === "r");
                       if (recarregar) { e.preventDefault(); }
-                    });
+                    };
+                    document.addEventListener("keydown", sessaoProvOn.onKeydown);
                 }
 
 
@@ -1867,21 +2647,32 @@
                     });
                 }
 
+              function montarHtmlAuxilioProvOn(itens, textoFallback){
+                    if(Array.isArray(itens) && itens.length){
+                      return itens.map(function(item){
+                        var val = String(item.valor || "").replace(/\.pptx$/i,""),
+                            dica = item.nome ? ' data-dica="' + escaparHtmlProvOn(item.nome) + '"' : '';
+                        return '<span class="itemAuxilioProvOn"' + dica + '>' + val + '</span>';
+                      }).join(' ; ');
+                    }
+                    return String(textoFallback || "").replace(/\.pptx$/i,"");
+                }
+
               //Monta as tabelas e devolve a cada assunto o estado salvo na planilha
               function preencherProvOn(a){
                     var dadosPerg = document.getElementById('dadosPerg'), blocoDados = document.getElementById('blocoDadosProvOn'),
                         formulasEl = document.getElementById('formulas'), blocoFormulas = document.getElementById('blocoFormulasProvOn'),
                         blocoAuxilio = document.getElementById('blocoAuxilioProvOn');
                     if(dadosPerg && blocoDados && formulasEl && blocoFormulas && blocoAuxilio){
-                      var txtDados = String(a.dados || "").replace(/\.pptx/,""),
-                          txtFormulas = String(a.formulas || "");
-                      blocoDados.style.display = txtDados ? "" : "none";
-                      blocoFormulas.style.display = txtFormulas ? "" : "none";
-                      blocoAuxilio.style.display = (txtDados || txtFormulas) ? "" : "none";
-                      dadosPerg.dataset.raw = txtDados;
-                      dadosPerg.innerHTML = txtDados;
-                      formulasEl.dataset.raw = txtFormulas;
-                      formulasEl.innerHTML = txtFormulas;
+                      var htmlDados = montarHtmlAuxilioProvOn(a.dadosItens, a.dados),
+                          htmlFormulas = montarHtmlAuxilioProvOn(a.formulasItens, a.formulas);
+                      blocoDados.style.display = htmlDados ? "" : "none";
+                      blocoFormulas.style.display = htmlFormulas ? "" : "none";
+                      blocoAuxilio.style.display = (htmlDados || htmlFormulas) ? "" : "none";
+                      dadosPerg.dataset.raw = htmlDados;
+                      dadosPerg.innerHTML = htmlDados;
+                      formulasEl.dataset.raw = htmlFormulas;
+                      formulasEl.innerHTML = htmlFormulas;
                       renderMathProvOn();
                     }
 
@@ -1893,6 +2684,7 @@
 
                     a.assuntos.forEach(function(assunto){
                       var tabela = document.getElementById('provOn_' + assunto.idx);
+                      tabela.dataset.editado = "";
                       statusAssuntoProvOn(tabela, assunto);
                       if(assunto.esgotado){
                         restaurarRespostasProvOn(assunto.respostas);
@@ -1900,6 +2692,8 @@
                         bloquearAssuntoProvOn(tabela);
                       }
                     });
+
+                    if(a.entregue){ aplicarEstadoEntregueProvOn(a.textoNotas); }
                 }
 
 
@@ -1916,6 +2710,7 @@
 
 
               function statusAssuntoProvOn(tabela, assunto){
+                    tabela.dataset.envios = assunto.envios;
                     var etiquetas = ['<span class="chipProvOn">Envios: ' + assunto.envios + ' de ' + assunto.limite + '</span>'];
                     if(assunto.nota !== null){
                       etiquetas.push('<span class="chipProvOn destaqueProvOn">Nota: ' + String(assunto.nota).replace(".",",") + ' de ' + String(assunto.valor).replace(".",",") + '</span>');
@@ -1970,7 +2765,7 @@
               function atualizarProvOn(simularSaida){
                     if(Date.now() < atualizandoProvOnAte) return;
                     atualizandoProvOnAte = Date.now() + 16000;
-                    var row_al = parseInt(document.getElementById("armazem").getAttribute("row_al"));
+                    var row_al = obterLinhaAlunoProvOn_();
 
                     notificacao('animacao',['https://cdn.pixabay.com/animation/2023/08/15/07/22/07-22-02-443_512.gif',250,15]);
 
@@ -1992,7 +2787,7 @@
 
 
               function avaliarProvOn(tabela){
-                    var row_al = parseInt(document.getElementById("armazem").getAttribute("row_al")),
+                    var row_al = obterLinhaAlunoProvOn_(),
                         resposta = capturar("inputesProvOn_" + tabela.dataset.idx).join(""),
                         botao = tabela.querySelector("th button");
 
@@ -2002,13 +2797,19 @@
                     enviarArray(function(retorno){
                       botao.disabled = false;
 
-                      switch (retorno.status) {
+                       switch (retorno.status) {
                         case "ok":
+                          tabela.dataset.editado = "";
                           colorirProvOn(retorno.itens);
                           statusAssuntoProvOn(tabela, retorno);
                           exibirNotasProvOn(retorno.textoNotas);
                           if(retorno.esgotado){ bloquearAssuntoProvOn(tabela); }
                           notificacao('aviso',['Respostas registradas!', retorno.esgotado ? 'Os envios deste assunto terminaram.' : 'Ainda há envio disponível: vale a nota do último envio.',6]);
+                        break;
+
+                        case "entregue":
+                          aplicarEstadoEntregueProvOn();
+                          notificacao('aviso',['Prova já entregue','Esta prova já foi finalizada e entregue.',8]);
                         break;
 
                         case "desatualizada":
@@ -2031,6 +2832,233 @@
                         break;
                       }
                     }).corrigirProvOn(row_al,resposta,tabela.dataset.chave,tabela.dataset.t);
+                }
+
+              function aplicarEstadoEntregueProvOn(textoNotas){
+                    sessaoProvOn.entregue = true;
+                    document.body.classList.remove("retaFinalProvOn");
+                    var cont5 = document.getElementById('contador5MinProvOn');
+                    if(cont5) cont5.style.display = "none";
+                    if(textoNotas !== undefined){ exibirNotasProvOn(textoNotas); }
+                    document.querySelectorAll('#perguntaAula table.tableProvOn').forEach(function(tab){
+                      bloquearAssuntoProvOn(tab);
+                    });
+                    var btn = document.getElementById('btnEntregarProvOn');
+                    if(btn){
+                      btn.disabled = true;
+                      btn.textContent = "Prova entregue";
+                    }
+                }
+
+              function temRespostasPreenchidasAssuntoProvOn_(tabela){
+                    var capturadas = capturar("inputesProvOn_" + tabela.dataset.idx);
+                    return capturadas.some(function(item){ return !item.endsWith('🠖"☐"⦆'); });
+                }
+
+              function iniciarEntregaProvOn(){
+                    if(sessaoProvOn.entregue) return;
+                    var tabelas = Array.from(document.querySelectorAll('#perguntaAula table.tableProvOn')),
+                        semEnvio = [],
+                        editadosSemReenvio = [];
+
+                    tabelas.forEach(function(tab){
+                      var tituloEl = tab.querySelector('.tituloAssuntoProvOn'),
+                          nome = tituloEl ? tituloEl.textContent.trim() : ("Assunto " + (Number(tab.dataset.idx) + 1)),
+                          envios = Number(tab.dataset.envios || 0);
+                      if(envios === 0){
+                        var preenchido = temRespostasPreenchidasAssuntoProvOn_(tab);
+                        semEnvio.push(escaparHtmlProvOn(nome) + (preenchido ? ' <i style="color:#f2dc8c;">(há respostas preenchidas não enviadas)</i>' : ''));
+                      }else if(!tab.classList.contains('encerradoProvOn') && tab.dataset.editado === "1"){
+                        editadosSemReenvio.push(escaparHtmlProvOn(nome));
+                      }
+                    });
+
+                    var corpo = '<h2>Confirmar entrega da prova</h2>';
+                    if(semEnvio.length || editadosSemReenvio.length){
+                      if(semEnvio.length){
+                        corpo += '<p><b>Assuntos ainda não enviados:</b></p><ul class="listaModalProvOn">' +
+                                 semEnvio.map(function(s){ return '<li>' + s + '</li>'; }).join('') +
+                                 '</ul>';
+                      }
+                      if(editadosSemReenvio.length){
+                        corpo += '<p><b>Assuntos alterados após o último envio (não reenviados):</b></p><ul class="listaModalProvOn">' +
+                                 editadosSemReenvio.map(function(s){ return '<li>' + s + '</li>'; }).join('') +
+                                 '</ul>';
+                      }
+                      corpo += '<p style="color:#f2dc8c;font-size:.9em;">Apenas respostas enviadas pelo botão <i>"Enviar respostas"</i> de cada assunto são contabilizadas. Confirma ciência para finalizar a entrega mesmo assim?</p>';
+                    }else{
+                      corpo += '<p>Todos os assuntos já possuem respostas enviadas. Após confirmar a entrega, a prova será encerrada e não será mais possível enviar respostas.</p>';
+                    }
+
+                    corpo += '<div class="blocoCodigoProvOn">' +
+                               '<label for="inputCodigoEntregaProvOn">Código exibido pelo professor:</label>' +
+                               '<input id="inputCodigoEntregaProvOn" class="inputCodigoProvOn" type="text" maxlength="2" autocomplete="off" spellcheck="false" placeholder="--" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,\'\')" onkeydown="if(event.key===\'Enter\')confirmarEntregaProvOn()">' +
+                             '</div>' +
+                             '<div id="erroCodigoEntregaProvOn" class="erroCodigoProvOn"></div>' +
+                             '<div class="acoesOverlayProvOn">' +
+                               '<button type="button" id="btnVoltarEntregaProvOn" class="btnSecundarioProvOn" onclick="fecharModalProvOn()">Voltar para a prova</button>' +
+                               '<button type="button" id="btnConfirmarEntregaProvOn" class="btnPrimarioProvOn" onclick="confirmarEntregaProvOn()">Estou ciente, entregar prova</button>' +
+                             '</div>';
+
+                    abrirModalProvOn(corpo, false);
+                    setTimeout(function(){ var inp = document.getElementById('inputCodigoEntregaProvOn'); if(inp) inp.focus(); }, 30);
+                }
+
+              function confirmarEntregaProvOn(){
+                    var inp = document.getElementById('inputCodigoEntregaProvOn'),
+                        err = document.getElementById('erroCodigoEntregaProvOn'),
+                        btnConf = document.getElementById('btnConfirmarEntregaProvOn'),
+                        btnVolt = document.getElementById('btnVoltarEntregaProvOn'),
+                        btnRodape = document.getElementById('btnEntregarProvOn'),
+                        codigo = inp ? inp.value.trim().toUpperCase() : "",
+                        row_al = obterLinhaAlunoProvOn_();
+
+                    if(codigo.length !== 2){
+                      if(err){ err.style.color = "#ff9d9d"; err.textContent = "Digite o código de 2 caracteres exibido pelo professor."; }
+                      if(inp) inp.focus();
+                      return;
+                    }
+
+                    if(btnConf){ btnConf.disabled = true; btnConf.textContent = "Validando..."; }
+                    if(btnVolt) btnVolt.disabled = true;
+                    if(btnRodape) btnRodape.disabled = true;
+                    if(err){ err.style.color = "#efd8aa"; err.textContent = "Validando código e registrando entrega..."; }
+
+                    enviarArray(function(retorno){
+                      document.body.style.cursor = "auto";
+                      if(retorno && retorno.status === "ok"){
+                        aplicarEstadoEntregueProvOn(retorno.textoNotas);
+                        abrirModalProvOn(
+                          '<h2>Prova entregue!</h2>' +
+                          '<p>Sua entrega foi registrada com sucesso.</p>' +
+                          '<p>O professor irá conferir as notas da prova e, após confirmá-las, fará o cadastro no sistema de notas.</p>' +
+                          '<div class="acoesOverlayProvOn">' +
+                            '<button type="button" class="btnPrimarioProvOn" onclick="fecharModalProvOn()">Fechar</button>' +
+                          '</div>',
+                          true
+                        );
+                      }else if(retorno && retorno.status === "codigo_invalido"){
+                        if(btnConf){ btnConf.disabled = false; btnConf.textContent = "Estou ciente, entregar prova"; }
+                        if(btnVolt) btnVolt.disabled = false;
+                        if(btnRodape) btnRodape.disabled = false;
+                        if(err){ err.style.color = "#ff9d9d"; err.textContent = retorno.mensagem || "Código inválido ou expirado."; }
+                        if(inp){ inp.value = ""; inp.focus(); }
+                      }else if(retorno && retorno.status === "encerrada"){
+                        fecharModalProvOn();
+                        if(btnRodape) btnRodape.disabled = false;
+                        notificacao('aviso',['O prazo de envio expirou','',10]);
+                        document.getElementById("perguntaAula").classList.add("encerradaProvOn");
+                      }else{
+                        if(btnConf){ btnConf.disabled = false; btnConf.textContent = "Estou ciente, entregar prova"; }
+                        if(btnVolt) btnVolt.disabled = false;
+                        if(btnRodape) btnRodape.disabled = false;
+                        if(err){ err.style.color = "#ff9d9d"; err.textContent = (retorno && retorno.mensagem) || "Não foi possível registrar a entrega. Tente novamente."; }
+                      }
+                    }).entregarProvOn(row_al, codigo);
+                }
+
+              //Segunda tela exclusiva do professor (?tela=2&aba=codigo) para projeção em sala
+              function iniciarTelaCodigoProfessorProvOn(){
+                    document.title = "Código da Prova Online";
+                    var asnotas = document.getElementById('asnotas'),
+                        aval = document.getElementById('avaliacaoAberta');
+                    if(asnotas) asnotas.style.display = 'none';
+                    if(aval) aval.style.display = 'none';
+                    if(typeof manterTelaLigada === "function") manterTelaLigada(true);
+
+                    var CIRC = 2 * Math.PI * 116;
+                    var painel = document.createElement('div');
+                    painel.id = 'telaCodigoProfessorProvOn';
+                    painel.className = 'telaCodigoProfessorProvOn';
+                    painel.innerHTML =
+                      '<button type="button" class="btnTelaCheiaProjetorProvOn" onclick="if(!emTelaCheiaProvOn()){var p=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;if(p)p.call(document.documentElement);}else{var s=document.exitFullscreen||document.webkitExitFullscreen;if(s)s.call(document);}">⛶ Tela cheia</button>' +
+                      '<div>' +
+                        '<div class="rotuloProjetorProvOn">Acesse o sistema</div>' +
+                        '<div class="linkGiganteProjetorProvOn">tinyurl.com/ifscrinotas</div>' +
+                      '</div>' +
+                      '<div>' +
+                        '<div class="rotuloProjetorProvOn">Código para iniciar e entregar a prova</div>' +
+                        '<div class="anelCodigoWrapProvOn">' +
+                          '<svg class="anelCodigoSvgProvOn" viewBox="0 0 260 260">' +
+                            '<circle class="anelCodigoTrilhaProvOn" cx="130" cy="130" r="116"></circle>' +
+                            '<circle id="anelProgressoProjetorProvOn" class="anelCodigoProgressoProvOn" cx="130" cy="130" r="116" stroke-dasharray="' + CIRC.toFixed(2) + '" stroke-dashoffset="0"></circle>' +
+                          '</svg>' +
+                          '<div class="mioloCodigoProjetorProvOn">' +
+                            '<div id="codigoProjetorProvOn" class="codigoGiganteProjetorProvOn">··</div>' +
+                            '<div id="segundosProjetorProvOn" class="segundosCodigoProjetorProvOn">Carregando...</div>' +
+                          '</div>' +
+                        '</div>' +
+                      '</div>' +
+                      '<div id="rodapeProjetorProvOn" class="rodapeProjetorProvOn">Sincronizando com o servidor...</div>';
+                    document.body.appendChild(painel);
+
+                    var estadoProjetor = { codigos: {}, offsetMs: 0, ativo: false, buscando: false };
+
+                    function buscarCodigosServidor(){
+                      if(estadoProjetor.buscando) return;
+                      estadoProjetor.buscando = true;
+                      var tEnvio = Date.now();
+                      enviarArray(function(ret){
+                        estadoProjetor.buscando = false;
+                        var rodape = document.getElementById('rodapeProjetorProvOn'),
+                            codEl = document.getElementById('codigoProjetorProvOn'),
+                            segEl = document.getElementById('segundosProjetorProvOn');
+                        if(ret && ret.status === "ok"){
+                          var meioRtt = (Date.now() - tEnvio) / 2;
+                          estadoProjetor.offsetMs = ret.servidorMs - (Date.now() - meioRtt);
+                          Object.assign(estadoProjetor.codigos, ret.codigos || {});
+                          estadoProjetor.ativo = true;
+                          if(rodape){
+                            var fim = new Date(ret.prazo).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+                            rodape.textContent = "Turma " + ret.turma + " · Encerramento: " + fim;
+                          }
+                        }else{
+                          estadoProjetor.ativo = false;
+                          if(codEl) codEl.textContent = "--";
+                          if(segEl) segEl.textContent = (ret && ret.status === "fechada") ? "Prova encerrada" : "Indisponível";
+                          if(rodape) rodape.textContent = (ret && ret.mensagem) || "Faça login na página principal com a conta do professor.";
+                        }
+                      }).obterCodigoProvOn();
+                    }
+
+                    //Se ainda não tiver autenticador válido mas tiver token Google salvo, renova antes de consultar
+                    if(!localStorage.getItem('autenticador') && localStorage.getItem('google_credential')){
+                      enviarArray(function(resp){
+                        if(resp && resp[9]){ localStorage.setItem("autenticador", resp[9]); }
+                        buscarCodigosServidor();
+                      }).autenticacaoInicial(null, localStorage.getItem('google_credential'));
+                    }else{
+                      buscarCodigosServidor();
+                    }
+
+                    setInterval(buscarCodigosServidor, 45000);
+
+                    setInterval(function(){
+                      if(!estadoProjetor.ativo) return;
+                      var agoraSrv = Date.now() + estadoProjetor.offsetMs,
+                          minuto = Math.floor(agoraSrv / 60000),
+                          decorridoMs = agoraSrv % 60000,
+                          restanteMs = 60000 - decorridoMs,
+                          fracaoRestante = Math.max(0, Math.min(1, restanteMs / 60000)),
+                          segRestantes = Math.ceil(restanteMs / 1000),
+                          codigo = estadoProjetor.codigos[minuto];
+
+                      var codEl = document.getElementById('codigoProjetorProvOn'),
+                          segEl = document.getElementById('segundosProjetorProvOn'),
+                          anel = document.getElementById('anelProgressoProjetorProvOn');
+
+                      if(!codigo){
+                        buscarCodigosServidor();
+                        return;
+                      }
+
+                      if(codEl && codEl.textContent !== codigo) codEl.textContent = codigo;
+                      if(segEl) segEl.textContent = "Novo código em " + segRestantes + " s";
+                      if(anel){
+                        anel.style.strokeDashoffset = (CIRC * (1 - fracaoRestante)).toFixed(2);
+                        anel.style.stroke = (segRestantes <= 6) ? "#ff6b6b" : ((segRestantes <= 15) ? "#f2c94c" : "#7bd88f");
+                      }
+                    }, 100);
                 }
               
               ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
