@@ -241,10 +241,34 @@
          top: 0;
          left: 0;
          background-color: #111;
-         overflow-x: hidden;
+         overflow-x: auto;
+         overflow-y: auto;
          transition: 0.5s;
          padding-top: 60px;
          text-align:center;
+         }
+         .sidenav[style*="width: 0"],
+         .sidenav[style*="width:0"] {
+         overflow: hidden;
+         }
+         @media screen and (max-width: 760px) {
+         #colunaIdentificacao {
+         width: 100% !important;
+         min-width: min-content;
+         float: none !important;
+         }
+         #abasIdentificacao {
+         justify-content: flex-start !important;
+         }
+         #identificacao {
+         margin: 0 auto;
+         padding: 0 6px;
+         }
+         #colunaAtendimento {
+         width: 100% !important;
+         float: none !important;
+         margin-top: 12px;
+         }
          }
          .sidenav .linkint {
          /* padding: 8px 8px 8px 32px; */
@@ -1329,6 +1353,48 @@
               animation: blinking .5s infinite alternate;
           }
 
+          /* Palco e indicador discreto de zoom em pinça (tablet e touchpad) */
+          .palcoZoomProvOn{
+              text-align: left;
+              box-sizing: border-box;
+          }
+
+          body.provOnZoomAtivo .sidenav{
+              touch-action: pan-x pan-y;
+          }
+
+          .indicadorZoomProvOn{
+              position: fixed;
+              left: 18px;
+              bottom: 16px;
+              z-index: 90;
+              display: none;
+              align-items: center;
+              gap: 6px;
+              padding: 6px 12px;
+              border: 1px solid rgba(239, 216, 170, .45);
+              border-radius: 999px;
+              background: rgba(23, 36, 36, .92);
+              box-shadow: 0 4px 14px rgba(0, 0, 0, .42);
+              color: #efd8aa;
+              font-family: "Segoe UI", Roboto, Arial, sans-serif;
+              font-size: 13px;
+              font-weight: 600;
+              font-variant-numeric: tabular-nums;
+              cursor: pointer;
+              user-select: none;
+              -webkit-user-select: none;
+          }
+
+          .indicadorZoomProvOn:hover{
+              background: #233838;
+              border-color: #efd8aa;
+          }
+
+          body.provOnExigeTelaCheia .indicadorZoomProvOn{
+              display: none !important;
+          }
+
           /* Celular */
           @media (max-width: 600px){
               .quadroProvOn{ font-size: 16px; border-radius: 8px; }
@@ -1657,10 +1723,16 @@
                   
                   enviarArray(  
                   function(tabelaDados_QEA_provOn){          //console.log("tabelaDados_QEA_provOn: "+tabelaDados_QEA_provOn);
-                    if(tabelaDados_QEA_provOn){telaInicial(tabelaDados_QEA_provOn);
-                    document.getElementById("deixarSessao").style.display = "block";
-                    document.getElementById("botaoLogin").style.display = "none";
-                    
+                    sessionStorage.removeItem("tentativasReload");
+                    usarLinkReserva = false;
+                    if(tabelaDados_QEA_provOn){
+                      telaInicial(tabelaDados_QEA_provOn);
+                      document.getElementById("deixarSessao").style.display = "block";
+                      document.getElementById("botaoLogin").style.display = "none";
+                      if(Array.isArray(tabelaDados_QEA_provOn)){
+                        if(tabelaDados_QEA_provOn[9] !== undefined) localStorage.setItem("autenticador", tabelaDados_QEA_provOn[9]);  //Registra o autenticador atualizado no navegador
+                        if(tabelaDados_QEA_provOn[8] !== undefined) localStorage.setItem("registrarplanilha", tabelaDados_QEA_provOn[8]);  //Salva registros na planilha
+                      }
                     }
                     else{ /* COMANDO PARA MOSTRAR O BALÃO DE LOGIN DO GOOGLE */ 
                       // Autenticação falhou.
@@ -1675,9 +1747,6 @@
                   // google.accounts.id.prompt();
                   ///////////////////////////
                     }
-                  
-                        localStorage.setItem("autenticador", tabelaDados_QEA_provOn[9]);  //Registra o autenticador atualizado no navegador
-                        localStorage.setItem("registrarplanilha", tabelaDados_QEA_provOn[8]);  //Salva registros na planilha
                   }
                   ).autenticacaoInicial(autenticador,/* usuario ||  */token || ((location.search.slice(1) == "padrao")?"padrao":null));
                   
@@ -1869,40 +1938,59 @@
                         let saida;
                         mensagemRespostaDiv.innerHTML = 'Enviando dados...';
                         mensagemRespostaDiv.className = 'mensagem-info';
-                  
-                        const formData = new FormData();
-                        // É crucial converter o objeto JSON em uma string para enviá-lo corretamente via FormData.
-                        formData.append('payloadJson', JSON.stringify(jsonParaEnviar));
-                  
-                  
-                  
-                  
-                                
-                      const teste = (location.search.slice(1) == "teste") || (new URLSearchParams(location.search)).has("teste") || usarLinkReserva, 
-                            back = (teste)?"https://script.google.com/macros/s/AKfycbxBz7h3pmIJll6C_YRgy3wmVz54kuy6cuajYwwSN1PjTSFp4Uo84xiAhT720_XhyMf4/exec":
-                                          "https://script.google.com/macros/s/AKfycbyxJe1XqxJ_ospEDhlju8lYr_EsTIU7VOuQvLLBhyHoZfibA8HpwRd64XG149LQ9kUvfA/exec";
-                                // Para evitar problemas de cache limpando ele
-                      //Tava dando erro, eu acho //
-                      const urlComCacheBust = back + '?timestamp=' + new Date().getTime();
-                        
-                        if(teste) {document.getElementById("controleInicio").style.display = "block";}
-                  
-                  
-                  
-                  
-                        fetch(urlComCacheBust, {
-                            method: 'POST',
-                            /* mode: 'cors', */
-                            body: formData
-                        })
-                        .then(response => {
-                            if (!response.ok) {
+
+                        const payloadSerializado = JSON.stringify(jsonParaEnviar);
+                        const modoTesteUrl = (location.search.slice(1) == "teste") || (new URLSearchParams(location.search)).has("teste");
+                        if(modoTesteUrl) {document.getElementById("controleInicio").style.display = "block";}
+
+                        const URL_GAS_TESTE = "https://script.google.com/macros/s/AKfycbxBz7h3pmIJll6C_YRgy3wmVz54kuy6cuajYwwSN1PjTSFp4Uo84xiAhT720_XhyMf4/exec";
+                        const URL_GAS_PROD  = "https://script.google.com/macros/s/AKfycbyxJe1XqxJ_ospEDhlju8lYr_EsTIU7VOuQvLLBhyHoZfibA8HpwRd64XG149LQ9kUvfA/exec";
+
+                        //Envia sem FormData/multipart e sem cookies (credentials:'omit') para evitar erro 400/CORS no redirecionamento macros/echo, com retentativa silenciosa
+                        function requisitarGAS_(tentativaEnvio) {
+                          const usarTesteAgora = modoTesteUrl || Boolean(usarLinkReserva);
+                          const back = usarTesteAgora ? URL_GAS_TESTE : URL_GAS_PROD;
+                          const urlComCacheBust = back + '?timestamp=' + new Date().getTime() + '_' + tentativaEnvio;
+
+                          const opcoesFetch = (tentativaEnvio >= 2)
+                            ? {
+                                method: 'POST',
+                                credentials: 'omit',
+                                cache: 'no-store',
+                                redirect: 'follow',
+                                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                                body: payloadSerializado
+                              }
+                            : {
+                                method: 'POST',
+                                credentials: 'omit',
+                                cache: 'no-store',
+                                redirect: 'follow',
+                                body: new URLSearchParams({ payloadJson: payloadSerializado })
+                              };
+
+                          return fetch(urlComCacheBust, opcoesFetch)
+                            .then(response => {
+                              if (!response.ok) {
                                 return response.text().then(text => {
-                                    throw new Error(`Erro do servidor (Status: ${response.status}): ${text || 'Sem detalhes.'}`);
+                                  const errHttp = new Error(`Erro do servidor (Status: ${response.status}): ${text || 'Sem detalhes.'}`);
+                                  errHttp.retentavel = true;
+                                  throw errHttp;
                                 });
-                            }
-                            return response.json();
-                        })
+                              }
+                              return response.json();
+                            })
+                            .catch(errRede => {
+                              if (tentativaEnvio < 2) {
+                                const atrasoMs = (tentativaEnvio === 0) ? 650 : 1400;
+                                return new Promise(resolve => setTimeout(resolve, atrasoMs))
+                                  .then(() => requisitarGAS_(tentativaEnvio + 1));
+                              }
+                              throw errRede;
+                            });
+                        }
+
+                        requisitarGAS_(0)
                         .then(data => {  ////////////Volta de dados//////////
                             console.log('Resposta do GAS:', data);
                             if (data.status === "success") { ////////////////// Exibe os dados retornados pelo GAS se der certo./////////
@@ -1930,8 +2018,10 @@
 
                               if (tentativas >= MAX_TENTATIVAS) {
                                   document.getElementById("identificacao").innerHTML =
-                                      "<h1>Limite de tentativas atingido. Recarregamento interrompido.</h1>";
-                                      sessionStorage.setItem("tentativasReload", 0);
+                                      "<h1>Limite de tentativas atingido. Recarregamento interrompido.</h1>" +
+                                      "<p style='font-size:16px;margin:12px 0;color:#efd8aa;'>Se o erro persistir apenas neste navegador, abra o site em uma <b>janela anônima</b> ou saia de outras contas Google abertas.</p>" +
+                                      "<button type='button' onclick='sessionStorage.setItem(\"tentativasReload\",0);inicio();' style='padding:8px 18px;border-radius:8px;cursor:pointer;font-size:16px;font-weight:bold;'>Tentar novamente</button>";
+                                  sessionStorage.setItem("tentativasReload", 0);
 
                                   return;
                               }
@@ -2206,6 +2296,8 @@
 
               const SEGUNDOS_FORA_PROVON = 3;   //Tempo fora da página que troca os valores das questões
               const CINCO_MIN_PROVON = 5 * 60 * 1000;
+              const ZOOM_MIN_PROVON = 1;
+              const ZOOM_MAX_PROVON = 4;
 
               var sessaoProvOn = {
                     ativa: false,
@@ -2221,6 +2313,18 @@
                     onFullscreen: null,
                     onPointerOver: null,
                     onPointerOut: null,
+                    onWheelZoom: null,
+                    onTouchStartZoom: null,
+                    onTouchMoveZoom: null,
+                    onTouchEndZoom: null,
+                    onGestureStartZoom: null,
+                    onGestureChangeZoom: null,
+                    onGestureEndZoom: null,
+                    onResizeZoom: null,
+                    resizeObsZoom: null,
+                    timerNitidezZoom: null,
+                    escalaZoom: 1,
+                    larguraBaseZoom: 0,
                     trocouPendente: false,
                     avisou5Min: false,
                     dispensarTelaCheia: false
@@ -2236,6 +2340,8 @@
 
               function desativarProvOn(sairTelaCheia){
                     if(sessaoProvOn.timerId){ clearInterval(sessaoProvOn.timerId); sessaoProvOn.timerId = null; }
+                    if(sessaoProvOn.timerNitidezZoom){ clearTimeout(sessaoProvOn.timerNitidezZoom); sessaoProvOn.timerNitidezZoom = null; }
+                    if(sessaoProvOn.resizeObsZoom){ try{ sessaoProvOn.resizeObsZoom.disconnect(); }catch(e){} sessaoProvOn.resizeObsZoom = null; }
                     if(sessaoProvOn.onVisibility){ document.removeEventListener('visibilitychange', sessaoProvOn.onVisibility); sessaoProvOn.onVisibility = null; }
                     if(sessaoProvOn.onKeydown){ document.removeEventListener('keydown', sessaoProvOn.onKeydown); sessaoProvOn.onKeydown = null; }
                     if(sessaoProvOn.onFullscreen){
@@ -2245,6 +2351,18 @@
                     }
                     if(sessaoProvOn.onPointerOver){ document.removeEventListener('mouseover', sessaoProvOn.onPointerOver); sessaoProvOn.onPointerOver = null; }
                     if(sessaoProvOn.onPointerOut){ document.removeEventListener('mouseout', sessaoProvOn.onPointerOut); sessaoProvOn.onPointerOut = null; }
+                    if(sessaoProvOn.onWheelZoom){ window.removeEventListener('wheel', sessaoProvOn.onWheelZoom, { capture: true }); sessaoProvOn.onWheelZoom = null; }
+                    if(sessaoProvOn.onTouchStartZoom){ window.removeEventListener('touchstart', sessaoProvOn.onTouchStartZoom, { capture: true }); sessaoProvOn.onTouchStartZoom = null; }
+                    if(sessaoProvOn.onTouchMoveZoom){ window.removeEventListener('touchmove', sessaoProvOn.onTouchMoveZoom, { capture: true }); sessaoProvOn.onTouchMoveZoom = null; }
+                    if(sessaoProvOn.onTouchEndZoom){
+                      window.removeEventListener('touchend', sessaoProvOn.onTouchEndZoom, { capture: true });
+                      window.removeEventListener('touchcancel', sessaoProvOn.onTouchEndZoom, { capture: true });
+                      sessaoProvOn.onTouchEndZoom = null;
+                    }
+                    if(sessaoProvOn.onGestureStartZoom){ window.removeEventListener('gesturestart', sessaoProvOn.onGestureStartZoom); sessaoProvOn.onGestureStartZoom = null; }
+                    if(sessaoProvOn.onGestureChangeZoom){ window.removeEventListener('gesturechange', sessaoProvOn.onGestureChangeZoom); sessaoProvOn.onGestureChangeZoom = null; }
+                    if(sessaoProvOn.onGestureEndZoom){ window.removeEventListener('gestureend', sessaoProvOn.onGestureEndZoom); sessaoProvOn.onGestureEndZoom = null; }
+                    if(sessaoProvOn.onResizeZoom){ window.removeEventListener('resize', sessaoProvOn.onResizeZoom); sessaoProvOn.onResizeZoom = null; }
 
                     sessaoProvOn.ativa = false;
                     sessaoProvOn.carregada = false;
@@ -2253,10 +2371,12 @@
                     sessaoProvOn.entregue = false;
                     sessaoProvOn.trocouPendente = false;
                     sessaoProvOn.dispensarTelaCheia = false;
+                    sessaoProvOn.escalaZoom = 1;
+                    sessaoProvOn.larguraBaseZoom = 0;
 
-                    document.body.classList.remove('provOnExigeTelaCheia', 'retaFinalProvOn');
+                    document.body.classList.remove('provOnExigeTelaCheia', 'retaFinalProvOn', 'provOnZoomAtivo');
 
-                    ['bloqueioTelaCheiaProvOn', 'modalProvOn', 'contador5MinProvOn', 'dicaFlutuanteProvOn'].forEach(function(id){
+                    ['bloqueioTelaCheiaProvOn', 'modalProvOn', 'contador5MinProvOn', 'dicaFlutuanteProvOn', 'indicadorZoomProvOn'].forEach(function(id){
                       var el = document.getElementById(id);
                       if(el) el.remove();
                     });
@@ -2331,6 +2451,236 @@
                       dica.className = 'dicaFlutuanteProvOn';
                       document.body.appendChild(dica);
                     }
+
+                    if(!document.getElementById('indicadorZoomProvOn')){
+                      var indZoom = document.createElement('button');
+                      indZoom.type = 'button';
+                      indZoom.id = 'indicadorZoomProvOn';
+                      indZoom.className = 'indicadorZoomProvOn';
+                      indZoom.title = 'Clique para voltar ao tamanho padrão (100%)';
+                      indZoom.onclick = function(){ resetarZoomProvOn(); };
+                      document.body.appendChild(indZoom);
+                    }
+                }
+
+              function podeZoomProvOn_(){
+                    if(!sessaoProvOn.ativa || !sessaoProvOn.carregada) return false;
+                    if(document.body.classList.contains('provOnExigeTelaCheia')) return false;
+                    var modal = document.getElementById('modalProvOn'),
+                        alerta = document.getElementById('alerta');
+                    if(modal && modal.style.display === 'flex') return false;
+                    if(alerta && alerta.style.display === 'block') return false;
+                    return Boolean(document.getElementById('quadroZoomProvOn') && document.getElementById('mySidenav'));
+                }
+
+              function sincronizarPalcoZoomProvOn_(){
+                    var palco = document.getElementById('questaoEmAula'),
+                        quadro = document.getElementById('quadroZoomProvOn'),
+                        sidenav = document.getElementById('mySidenav'),
+                        ind = document.getElementById('indicadorZoomProvOn');
+                    if(!palco || !quadro || !sidenav) return;
+
+                    var s = sessaoProvOn.escalaZoom || 1;
+                    if(s <= 1.005){
+                      sessaoProvOn.escalaZoom = 1;
+                      sessaoProvOn.larguraBaseZoom = 0;
+                      quadro.style.transform = '';
+                      quadro.style.transformOrigin = '';
+                      quadro.style.width = '';
+                      quadro.style.maxWidth = '';
+                      quadro.style.margin = '';
+                      quadro.style.willChange = '';
+                      palco.style.width = '';
+                      palco.style.height = '';
+                      palco.style.paddingLeft = '';
+                      palco.style.marginBottom = '';
+                      if(ind) ind.style.display = 'none';
+                      return;
+                    }
+
+                    var wBase = sessaoProvOn.larguraBaseZoom || quadro.offsetWidth || 320;
+                    sessaoProvOn.larguraBaseZoom = wBase;
+
+                    quadro.style.width = wBase + 'px';
+                    quadro.style.maxWidth = 'none';
+                    quadro.style.margin = '0';
+                    quadro.style.transformOrigin = '0 0';
+                    quadro.style.transform = 'scale(' + s.toFixed(4) + ')';
+
+                    var hBase = quadro.offsetHeight || 200,
+                        wEscalado = Math.ceil(wBase * s),
+                        hEscalado = Math.ceil(hBase * s),
+                        viewW = sidenav.clientWidth || window.innerWidth,
+                        padLeft = Math.max(0, Math.floor((viewW - wEscalado) / 2));
+
+                    palco.style.paddingLeft = padLeft + 'px';
+                    palco.style.width = (padLeft + wEscalado) + 'px';
+                    palco.style.height = hEscalado + 'px';
+                    palco.style.marginBottom = '32px';
+
+                    if(ind){
+                      ind.textContent = '🔍 ' + Math.round(s * 100) + '% · ↺ 100%';
+                      ind.style.display = 'inline-flex';
+                    }
+                }
+
+              function aplicarZoomProvOn_(novaEscala, fx, fy, fxAnt, fyAnt){
+                    var quadro = document.getElementById('quadroZoomProvOn'),
+                        sidenav = document.getElementById('mySidenav');
+                    if(!quadro || !sidenav) return;
+
+                    var sAnt = sessaoProvOn.escalaZoom || 1,
+                        sNova = Math.max(ZOOM_MIN_PROVON, Math.min(ZOOM_MAX_PROVON, novaEscala));
+                    if(sNova < 1.01) sNova = 1;
+
+                    if(fxAnt === undefined) fxAnt = fx;
+                    if(fyAnt === undefined) fyAnt = fy;
+
+                    if(Math.abs(sNova - sAnt) < 0.0005 && Math.abs(fx - fxAnt) < 0.5 && Math.abs(fy - fyAnt) < 0.5) return;
+
+                    var dica = document.getElementById('dicaFlutuanteProvOn');
+                    if(dica) dica.style.display = 'none';
+
+                    if(sAnt <= 1.005 && sNova > 1){
+                      sessaoProvOn.larguraBaseZoom = quadro.offsetWidth;
+                    }
+
+                    var rectAntes = quadro.getBoundingClientRect(),
+                        ux = (fxAnt - rectAntes.left) / sAnt,
+                        uy = (fyAnt - rectAntes.top) / sAnt;
+
+                    if(sNova > 1){
+                      quadro.style.willChange = 'transform';
+                      if(sessaoProvOn.timerNitidezZoom) clearTimeout(sessaoProvOn.timerNitidezZoom);
+                      sessaoProvOn.timerNitidezZoom = setTimeout(function(){
+                        var q = document.getElementById('quadroZoomProvOn');
+                        if(q) q.style.willChange = 'auto';
+                      }, 140);
+                    }
+
+                    sessaoProvOn.escalaZoom = sNova;
+                    sincronizarPalcoZoomProvOn_();
+
+                    var rectDepois = quadro.getBoundingClientRect(),
+                        xAgora = rectDepois.left + ux * sNova,
+                        yAgora = rectDepois.top + uy * sNova;
+
+                    sidenav.scrollLeft += (xAgora - fx);
+                    sidenav.scrollTop += (yAgora - fy);
+                }
+
+              function resetarZoomProvOn(){
+                    var sidenav = document.getElementById('mySidenav');
+                    var cx = sidenav ? (sidenav.clientWidth / 2) : (window.innerWidth / 2),
+                        cy = sidenav ? (sidenav.clientHeight / 2) : (window.innerHeight / 2);
+                    aplicarZoomProvOn_(1, cx, cy, cx, cy);
+                }
+
+              function instalarGestosZoomProvOn_(){
+                    var pincaToque = { ativa: false, distIni: 0, escalaIni: 1, mxAnt: 0, myAnt: 0 };
+                    var gestoSafari = { ativoAte: 0, escalaIni: 1 };
+
+                    var iniciarPincaDoisDedos = function(touches){
+                      var t0 = touches[0], t1 = touches[1];
+                      pincaToque.distIni = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
+                      if(pincaToque.distIni > 4){
+                        pincaToque.ativa = true;
+                        pincaToque.escalaIni = sessaoProvOn.escalaZoom || 1;
+                        pincaToque.mxAnt = (t0.clientX + t1.clientX) / 2;
+                        pincaToque.myAnt = (t0.clientY + t1.clientY) / 2;
+                      }
+                    };
+
+                    sessaoProvOn.onTouchStartZoom = function(e){
+                      if(!podeZoomProvOn_()) return;
+                      if(e.touches && e.touches.length === 2){
+                        iniciarPincaDoisDedos(e.touches);
+                      }else if(e.touches && e.touches.length > 2){
+                        pincaToque.ativa = false;
+                      }
+                    };
+
+                    sessaoProvOn.onTouchMoveZoom = function(e){
+                      if(!pincaToque.ativa || !e.touches || e.touches.length !== 2) return;
+                      if(!podeZoomProvOn_()){ pincaToque.ativa = false; return; }
+                      e.preventDefault();
+                      var t0 = e.touches[0], t1 = e.touches[1],
+                          dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY),
+                          mx = (t0.clientX + t1.clientX) / 2,
+                          my = (t0.clientY + t1.clientY) / 2;
+                      if(pincaToque.distIni > 4){
+                        var alvo = pincaToque.escalaIni * (dist / pincaToque.distIni);
+                        aplicarZoomProvOn_(alvo, mx, my, pincaToque.mxAnt, pincaToque.myAnt);
+                        pincaToque.mxAnt = mx;
+                        pincaToque.myAnt = my;
+                      }
+                    };
+
+                    sessaoProvOn.onTouchEndZoom = function(e){
+                      if(!e.touches || e.touches.length < 2){
+                        pincaToque.ativa = false;
+                      }else if(e.touches.length === 2 && podeZoomProvOn_()){
+                        iniciarPincaDoisDedos(e.touches);
+                      }
+                    };
+
+                    sessaoProvOn.onWheelZoom = function(e){
+                      if(!e.ctrlKey || !podeZoomProvOn_()) return;
+                      e.preventDefault();
+                      if(Date.now() < gestoSafari.ativoAte) return;
+                      var dy = e.deltaY;
+                      if(e.deltaMode === 1) dy *= 16;
+                      else if(e.deltaMode === 2) dy *= 100;
+                      var fator = (Math.abs(dy) < 50 && e.deltaMode === 0)
+                        ? Math.exp(-dy * 0.01)
+                        : (dy < 0 ? 1.15 : (1 / 1.15));
+                      var alvo = (sessaoProvOn.escalaZoom || 1) * fator;
+                      aplicarZoomProvOn_(alvo, e.clientX, e.clientY, e.clientX, e.clientY);
+                    };
+
+                    window.addEventListener('touchstart', sessaoProvOn.onTouchStartZoom, { passive: true, capture: true });
+                    window.addEventListener('touchmove', sessaoProvOn.onTouchMoveZoom, { passive: false, capture: true });
+                    window.addEventListener('touchend', sessaoProvOn.onTouchEndZoom, { passive: true, capture: true });
+                    window.addEventListener('touchcancel', sessaoProvOn.onTouchEndZoom, { passive: true, capture: true });
+                    window.addEventListener('wheel', sessaoProvOn.onWheelZoom, { passive: false, capture: true });
+
+                    if('ongesturechange' in window){
+                      sessaoProvOn.onGestureStartZoom = function(e){
+                        if(!podeZoomProvOn_()) return;
+                        e.preventDefault();
+                        gestoSafari.ativoAte = Date.now() + 250;
+                        gestoSafari.escalaIni = sessaoProvOn.escalaZoom || 1;
+                      };
+                      sessaoProvOn.onGestureChangeZoom = function(e){
+                        if(!podeZoomProvOn_()) return;
+                        e.preventDefault();
+                        gestoSafari.ativoAte = Date.now() + 250;
+                        var fx = (typeof e.clientX === 'number') ? e.clientX : (window.innerWidth / 2),
+                            fy = (typeof e.clientY === 'number') ? e.clientY : (window.innerHeight / 2);
+                        aplicarZoomProvOn_(gestoSafari.escalaIni * (e.scale || 1), fx, fy, fx, fy);
+                      };
+                      sessaoProvOn.onGestureEndZoom = function(){
+                        gestoSafari.ativoAte = Date.now() + 80;
+                      };
+                      window.addEventListener('gesturestart', sessaoProvOn.onGestureStartZoom, { passive: false });
+                      window.addEventListener('gesturechange', sessaoProvOn.onGestureChangeZoom, { passive: false });
+                      window.addEventListener('gestureend', sessaoProvOn.onGestureEndZoom, { passive: true });
+                    }
+
+                    sessaoProvOn.onResizeZoom = function(){
+                      if(!sessaoProvOn.ativa || (sessaoProvOn.escalaZoom || 1) <= 1.005) return;
+                      var quadro = document.getElementById('quadroZoomProvOn'),
+                          palco = document.getElementById('questaoEmAula');
+                      if(!quadro || !palco) return;
+                      quadro.style.transform = '';
+                      quadro.style.width = '';
+                      quadro.style.maxWidth = '';
+                      palco.style.width = '';
+                      palco.style.paddingLeft = '';
+                      sessaoProvOn.larguraBaseZoom = quadro.offsetWidth;
+                      sincronizarPalcoZoomProvOn_();
+                    };
+                    window.addEventListener('resize', sessaoProvOn.onResizeZoom);
                 }
 
               function abrirModalProvOn(htmlCartao, fecharFora){
@@ -2483,7 +2833,8 @@
                     if(Number.isInteger(a.linha)) sessaoProvOn.linha = a.linha;
 
                     document.getElementById('questaoEmAula').outerHTML =
-                    `<div id="questaoEmAula" class="quadroProvOn">
+                    `<div id="questaoEmAula" class="palcoZoomProvOn">
+                      <div id="quadroZoomProvOn" class="quadroProvOn">
                       <div class="cabecalhoProvOn">
                         <div>
                           <h1>Prova</h1>
@@ -2506,8 +2857,18 @@
                       <div class="rodapeEntregaProvOn">
                         <button type="button" id="btnEntregarProvOn" class="btnEntregarProvOn" onclick="iniciarEntregaProvOn()">Entregar prova</button>
                       </div>
+                      </div>
                     </div>
                       `;
+
+                    var quadroZoomEl = document.getElementById('quadroZoomProvOn');
+                    if(sessaoProvOn.resizeObsZoom){ try{ sessaoProvOn.resizeObsZoom.disconnect(); }catch(e){} sessaoProvOn.resizeObsZoom = null; }
+                    if(quadroZoomEl && typeof ResizeObserver !== 'undefined'){
+                      sessaoProvOn.resizeObsZoom = new ResizeObserver(function(){
+                        if((sessaoProvOn.escalaZoom || 1) > 1.005) sincronizarPalcoZoomProvOn_();
+                      });
+                      sessaoProvOn.resizeObsZoom.observe(quadroZoomEl);
+                    }
 
                     var perguntaAulaEl = document.getElementById('perguntaAula');
                     var marcarEdicaoAssunto = function(e){
@@ -2532,7 +2893,9 @@
                     sessaoProvOn.codigoLiberado = false;
                     sessaoProvOn.carregada = false;
 
+                    document.body.classList.add('provOnZoomAtivo');
                     garantirAuxiliaresUIProvOn();
+                    instalarGestosZoomProvOn_();
 
                     if(!a.bloqueadaCodigo && Array.isArray(a.assuntos)){
                       montarQuadroProvOn_(a);
@@ -2545,6 +2908,9 @@
                       if(!item || !dica) return;
                       var texto = item.getAttribute('data-dica');
                       if(!texto) return;
+                      var fatorFonte = Math.min(sessaoProvOn.escalaZoom || 1, 2.2);
+                      dica.style.fontSize = (12.5 * fatorFonte).toFixed(1) + 'px';
+                      dica.style.maxWidth = Math.min(window.innerWidth - 20, Math.round(340 * Math.min(sessaoProvOn.escalaZoom || 1, 1.8))) + 'px';
                       dica.textContent = texto;
                       dica.style.display = 'block';
                       var r = item.getBoundingClientRect(), dr = dica.getBoundingClientRect();
@@ -3126,15 +3492,15 @@
                    -->
                <br><br><br>
                <div class="row">
-                  <div style="width:740px;float:left;">
+                  <div id="colunaIdentificacao" style="width:740px;float:left;">
                      <!-- Estilo abaixo é para centralizar todos os elementos -->
-                     <div class="abas" style="display: -webkit-box; display: -ms-flexbox; display: -webkit-flex; display: flex; justify-content: right; align-items: center;">
+                     <div id="abasIdentificacao" class="abas" style="display: -webkit-box; display: -ms-flexbox; display: -webkit-flex; display: flex; justify-content: right; align-items: center;">
                         <div id="identificacao" >
                            <img src="https://i.ibb.co/hzBTpQz/Carregando-Usu-rio.gif" alt="Carregando..." style="width:40%; height:auto;"> 
                         </div>
                      </div>
                   </div>
-                  <div style="width:205;float:right;">
+                  <div id="colunaAtendimento" style="width:205px;float:right;">
                      <div style="padding-right:5px;" onclick="showagenda()"><img style="width:200px;" src="https://i.ibb.co/c3m64mW/Hor-rio-de-atendimento.png" alt="Horário de atendimento"></div>
                      <div id="agendaatendimento" style="display:none;" align="center">
                         <br>
@@ -3545,7 +3911,7 @@
            var e_mail = document.getElementById("avaliacaoAberta").getAttribute("eMail");
          
            // google.script.run.withSuccessHandler
-           nVinculo = document.getElementById("mailselected")?.value || 0;
+           nVinculo = obterVinculoLista_();
            enviarArray(questions).puxarLista(nlista/*,turma */ ,nVinculo,e_mail);
            document.getElementById("respnaosalva").setAttribute("class", "original"); //tira notificação "ñ salvas"
          
@@ -3654,58 +4020,70 @@
          ////////////////////////////////////////////////////////////////////////////////////////////////////////////
          /////////////////////////////////////////AJUSTAR CAMPO FEEDBACK/////////////////////////////////////////////
          //////////////////////////////////////////////////////////////////////////////////////////////////////////// 
+         var contadorFBLista = null;
+
+         function obterVinculoLista_() {
+           var el = document.getElementById("mailselected");
+           if (!el) return 0;
+           if (el.tagName === "SELECT") return el.value || 0;
+           return (el.value && el.value.indexOf(":") !== -1) ? el.value : 0;
+         }
+
          function feedback(lastFB,prazo){  //Fri Aug 08 2025 13:31:28 GMT-0300 (Horário Padrão de Brasília) 0.5
-           //console.log((Date.parse(lastFB)+prazo*3600000),Date.now())
+           if (contadorFBLista) { clearInterval(contadorFBLista); contadorFBLista = null; }
            var fb = document.getElementById("solicFB");
-           //fb.innerHTML = "<br><label id='textoFB' style='color:grey'>. . . . . .</label>";
-         
-           var hora = Math.floor(prazo), minuto = Math.floor(3600*prazo%3600/60), segundo = Math.floor(3600*prazo%3600%60);
+           if (!fb) return;
+
+           prazo = parseFloat(String((prazo !== undefined && prazo !== null) ? prazo : 0).replace(",", ".")) || 0;
+           var hora = Math.floor(prazo), minuto = Math.floor(3600*prazo%3600/60), segundo = Math.floor(3600*prazo%3600%60),
+               textoEspera = ((hora>0)?hora+"h":"") + ((minuto>0)?minuto+"min":"") + ((segundo>0)?segundo+"s":"");
          
            /////////////////  ELEMENTO DE TEXTO PARA FB LIVRE  ///////////////////
-           var fbFree = "<br><input type='checkbox' id='FB'><label id='textoFB' for='FB' style='color: #efd8aa'>Solicitar feedback de acertos junto ao e-mail de confirmação (o próximo poderá ser solicitado após "+ ((hora>0)?hora+"h":"") + ((minuto>0)?minuto+"min":"") + ((segundo>0)?segundo+"s":"") + ").</label>";
+           var fbFree = "<br><input type='checkbox' id='FB'><label id='textoFB' for='FB' style='color: #efd8aa'>Solicitar feedback de acertos junto ao e-mail de confirmação" + (textoEspera ? " (o próximo poderá ser solicitado após " + textoEspera + ")" : "") + ".</label>";
          
+           var timeNextFB;
            /////////////////  ZERA TEMPO OPÓS ENVIO  ///////////////////
            if(lastFB == "submetido"){timeNextFB = prazo*3600000;}
          
            /////////////////  NO CARREGAMENTO CONFIGURA O AJUSTA O PRAZO DO FB  ///////////////////
-           else{if(lastFB == ""){timeNextFB = -100;}else{timeNextFB = (Date.parse(lastFB)+prazo*3600000)-Date.now();}}
-           //console.log(lastFB + " : " + prazo + " : " + timeNextFB);
+           else{
+             var tsLast = lastFB ? Date.parse(lastFB) : NaN;
+             timeNextFB = Number.isFinite(tsLast) ? ((tsLast + prazo*3600000) - Date.now()) : -100;
+           }
          
-             /////////////////  ACIONA O CONTADOR DE TEMPO ATÉ O PRAZO ZERAR  ///////////////////
-             if(timeNextFB > 0){
-               var duration = timeNextFB/1000;  
-               var timer = duration, horas, minutos, segundos;
-             
-         	    var contador = setInterval(function () {
-         		    horas = parseInt((timer / 60) / 60, 10);
-                 minutos = parseInt((timer / 60) % 60, 10);
-                 segundos = parseInt(timer % 60, 10);
-         
-                 minutos = minutos < 10 ? "0" + minutos : minutos;
-                 segundos = segundos < 10 ? "0" + segundos : segundos;
-                 //Se o tempo esgotar ou sendo o chefe
-                 if(--timer < 0||document.getElementById("opcoes_mail")) { 
-                   clearInterval(contador);
-                   /////////////////  COLOCA O TEXTO DE LIVRE PARA SOLICITAR FB  ///////////////////
-         		      fb.innerHTML = fbFree;       }
-                 else{
-                   /////////////////  COLOCA O TEXTO DE FB BLOQUEADO  ///////////////////
-         		      fb.innerHTML = "<br><input type='checkbox' id='FB' disabled><label id='textoFB' style='color:grey'>Um novo feedback de acertos poderá ser solicitados em " + horas + "h" + minutos + "min" + segundos + "s.</label>"	
-                 }
-         
-               }, 1000);
-         
-         
-             }
-             /////////////////  COLOCA O TEXTO DE LIVRE PARA SOLICITAR FB  ///////////////////
-             else{fb.innerHTML = fbFree;              };	 
+           /////////////////  ACIONA O CONTADOR DE TEMPO ATÉ O PRAZO ZERAR  ///////////////////
+           if(timeNextFB > 0 && !document.getElementById("opcoes_mail")){
+             var timer = Math.ceil(timeNextFB/1000);
+             var renderizarBloqueioFB = function(segRestantes) {
+               var horas = parseInt((segRestantes / 60) / 60, 10),
+                   minutos = parseInt((segRestantes / 60) % 60, 10),
+                   segundos = parseInt(segRestantes % 60, 10);
+               minutos = minutos < 10 ? "0" + minutos : minutos;
+               segundos = segundos < 10 ? "0" + segundos : segundos;
+               fb.innerHTML = "<br><input type='checkbox' id='FB' disabled><label id='textoFB' style='color:grey'>Um novo feedback de acertos poderá ser solicitados em " + horas + "h" + minutos + "min" + segundos + "s.</label>";
+             };
+             renderizarBloqueioFB(timer);
+
+             contadorFBLista = setInterval(function () {
+               if(--timer < 0 || document.getElementById("opcoes_mail")) { 
+                 clearInterval(contadorFBLista);
+                 contadorFBLista = null;
+                 fb.innerHTML = fbFree;
+               } else {
+                 renderizarBloqueioFB(timer);
+               }
+             }, 1000);
+           }
+           /////////////////  COLOCA O TEXTO DE LIVRE PARA SOLICITAR FB  ///////////////////
+           else{fb.innerHTML = fbFree;};
          }  
          
         // Event listener global por delegação (funciona antes e depois da chegada do GAS)
          document.addEventListener("click", function (event) {
            if (event.target && event.target.classList.contains("linkint")) {
-             if (typeof contador !== "undefined") {
-               clearInterval(contador);
+             if (contadorFBLista) {
+               clearInterval(contadorFBLista);
+               contadorFBLista = null;
              }
            }
          });
@@ -3790,15 +4168,19 @@
              ////////////////HTML PARA ENVIO DO E-MAIL DE FEEDBACK/////////////////////
              var htmlPergResp = document.getElementById('perguntasaqui').outerHTML;//alert(htmlPergResp);
              var variaveis = document.getElementById('perguntasaqui').value;//alert(variaveis);
-             var fb = document.getElementById('FB').checked;
-             if(fb){feedback('submetido',document.getElementById("submit_button").alt);};
+             var elFB = document.getElementById('FB');
+             var fb = Boolean(elFB && !elFB.disabled && elFB.checked);
+             nVinculo = obterVinculoLista_();
                          // google.script.run.gravarRespLista(turma,entradas,variaveis,nlista,htmlPergResp,fb);
              // alert("t: "+turmaEn.split("⁻")[0]+"\ne:"+entradas+"\nv:"+variaveis+"\nn:"+turmaEn.split("⁻")[1]+"\nh:"+htmlPergResp+"\nf:"+fb);
              // google.script.run.withSuccessHandler
              enviarArray(function(m){
+                 if(fb && Array.isArray(m) && String(m[0] || "").indexOf("Enviado") !== -1){
+                   feedback('submetido',document.getElementById("submit_button").alt);
+                 }
                  notificacao('aviso',[m[0],m[1],5]);
                  // alert(m);
-           nVinculo = document.getElementById("mailselected").value || 0;
+                 nVinculo = obterVinculoLista_();
                  document.getElementById('avaliacaoAberta').style.cursor = "auto";
                }).gravarRespLista(turmaEn.split("⁻")[0],entradas,variaveis,turmaEn.split("⁻")[1],htmlPergResp,fb,e_mail,nVinculo);
              document.getElementById("respnaosalva").setAttribute("class", "original");
