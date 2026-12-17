@@ -1053,7 +1053,13 @@
               font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
           }
 
+          .bloqueioTelaCheiaProvOn.modoModalProvOn{
+              background: rgba(8, 16, 16, .68);
+              backdrop-filter: blur(2px);
+          }
+
           .cartaoOverlayProvOn{
+              position: relative;
               width: 100%;
               max-width: 520px;
               padding: 26px 28px;
@@ -1064,6 +1070,54 @@
               color: #f3efe2;
               text-align: left;
               line-height: 1.5;
+          }
+
+          .btnFecharTopoOverlayProvOn{
+              position: absolute;
+              top: 12px;
+              right: 14px;
+              width: 32px;
+              height: 32px;
+              border: 1px solid rgba(243, 239, 226, .24);
+              border-radius: 8px;
+              background: rgba(0, 0, 0, .2);
+              color: #d6dfd9;
+              font-size: 18px;
+              line-height: 1;
+              cursor: pointer;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              transition: .18s;
+          }
+
+          .btnFecharTopoOverlayProvOn:hover{
+              border-color: #efd8aa;
+              color: #efd8aa;
+              background: rgba(0, 0, 0, .36);
+          }
+
+          .bannerDisponivelProvOn{
+              max-width: 920px;
+              margin: 12px auto 14px;
+              padding: 11px 16px;
+              border: 1px solid #bda27e;
+              border-radius: 11px;
+              background: #1c2e2e;
+              box-shadow: 0 4px 14px rgba(0, 0, 0, .28);
+              color: #f3efe2;
+              font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+              font-size: 14.5px;
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              justify-content: space-between;
+              gap: 10px 16px;
+              text-align: left;
+          }
+
+          .bannerDisponivelProvOn b{
+              color: #efd8aa;
           }
 
           .cartaoOverlayProvOn h2{
@@ -1154,36 +1208,101 @@
               display: flex;
               flex-direction: column;
               align-items: center;
-              justify-content: space-evenly;
-              padding: clamp(16px, 3vmin, 40px);
+              justify-content: space-between;
+              gap: clamp(10px, 1.8vmin, 20px);
+              padding: clamp(14px, 2.5vmin, 32px) clamp(16px, 3vmin, 38px);
               background: radial-gradient(circle at 50% 35%, #203838 0%, #111d1d 75%);
               color: #f3efe2;
               font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
               text-align: center;
+              overflow-y: auto;
               user-select: none;
+          }
+
+          .topoProjetorProvOn{
+              width: 100%;
+              max-width: 1380px;
+              display: flex;
+              flex-wrap: wrap;
+              align-items: stretch;
+              justify-content: center;
+              gap: clamp(12px, 2vw, 24px);
+              padding-right: clamp(0px, 5vw, 90px);
+              box-sizing: border-box;
+          }
+
+          .blocoLinkProjetorProvOn{
+              flex: 1 1 460px;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+          }
+
+          .blocoRelogioProjetorProvOn{
+              flex: 0 1 330px;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
+              padding: 10px 20px;
+              border: 1px solid rgba(239, 216, 170, .35);
+              border-radius: 16px;
+              background: rgba(0, 0, 0, .28);
+          }
+
+          .relogioBrasiliaProjetorProvOn{
+              margin-top: 4px;
+              color: #ffffff;
+              font-family: Consolas, "Courier New", monospace;
+              font-size: clamp(1.9rem, 4.3vw, 3.6rem);
+              font-weight: 800;
+              letter-spacing: .04em;
+              line-height: 1.1;
+              font-variant-numeric: tabular-nums;
           }
 
           .rotuloProjetorProvOn{
               color: #b9c7bd;
-              font-size: clamp(1rem, 2.2vmin, 1.6rem);
+              font-size: clamp(.88rem, 1.9vmin, 1.35rem);
               font-weight: 700;
-              letter-spacing: .14em;
+              letter-spacing: .13em;
               text-transform: uppercase;
           }
 
           .linkGiganteProjetorProvOn{
               margin-top: 6px;
-              padding: .18em .5em;
+              padding: .16em .46em;
               border: 2px solid rgba(239, 216, 170, .45);
               border-radius: 16px;
               background: rgba(0, 0, 0, .28);
               color: #efd8aa;
               font-family: Consolas, "Courier New", monospace;
-              font-size: clamp(2rem, 6.4vw, 5.6rem);
+              font-size: clamp(1.8rem, 4.9vw, 4.5rem);
               font-weight: 800;
               letter-spacing: .02em;
               line-height: 1.15;
               user-select: text;
+          }
+
+          .corpoProjetorProvOn{
+              width: 100%;
+              max-width: 1380px;
+              flex: 1 1 auto;
+              min-height: 0;
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              justify-content: center;
+              gap: clamp(16px, 3.2vw, 44px);
+          }
+
+          .blocoAnelProjetorProvOn{
+              flex: 1 1 360px;
+              display: flex;
+              flex-direction: column;
+              align-items: center;
+              justify-content: center;
           }
 
           .anelCodigoWrapProvOn{
@@ -1191,9 +1310,9 @@
               display: inline-flex;
               align-items: center;
               justify-content: center;
-              width: clamp(230px, 38vmin, 390px);
-              height: clamp(230px, 38vmin, 390px);
-              margin-top: 10px;
+              width: clamp(210px, 34vmin, 350px);
+              height: clamp(210px, 34vmin, 350px);
+              margin-top: 8px;
           }
 
           .anelCodigoSvgProvOn{
@@ -1228,7 +1347,7 @@
           .codigoGiganteProjetorProvOn{
               color: #ffffff;
               font-family: Consolas, "Courier New", monospace;
-              font-size: clamp(4.6rem, 15vmin, 10rem);
+              font-size: clamp(4.2rem, 13.5vmin, 8.8rem);
               font-weight: 900;
               letter-spacing: .08em;
               line-height: 1;
@@ -1238,14 +1357,147 @@
           .segundosCodigoProjetorProvOn{
               margin-top: 8px;
               color: #b9c7bd;
-              font-size: clamp(.95rem, 2.2vmin, 1.45rem);
+              font-size: clamp(.92rem, 2vmin, 1.35rem);
               font-weight: 600;
               font-variant-numeric: tabular-nums;
           }
 
-          .rodapeProjetorProvOn{
+          .painelIngressosProjetorProvOn{
+              flex: 1 1 400px;
+              max-width: 560px;
+              align-self: stretch;
+              max-height: clamp(220px, 44vh, 410px);
+              display: flex;
+              flex-direction: column;
+              padding: 14px 18px;
+              border: 1px solid rgba(239, 216, 170, .3);
+              border-radius: 16px;
+              background: rgba(0, 0, 0, .28);
+              text-align: left;
+              box-sizing: border-box;
+          }
+
+          .cabecalhoIngressosProjetorProvOn{
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 10px;
+              padding-bottom: 8px;
+              border-bottom: 1px solid rgba(243, 239, 226, .14);
+          }
+
+          .tituloIngressosProjetorProvOn{
+              color: #efd8aa;
+              font-size: clamp(.85rem, 1.7vmin, 1.12rem);
+              font-weight: 700;
+              letter-spacing: .08em;
+              text-transform: uppercase;
+          }
+
+          .contagemIngressosProjetorProvOn{
+              padding: 3px 10px;
+              border-radius: 999px;
+              background: rgba(123, 216, 143, .16);
+              border: 1px solid rgba(123, 216, 143, .42);
+              color: #bdf08f;
+              font-size: clamp(.78rem, 1.5vmin, 1rem);
+              font-weight: 700;
+              white-space: nowrap;
+          }
+
+          .listaIngressosProjetorProvOn{
+              list-style: none;
+              margin: 8px 0 0;
+              padding: 0;
+              overflow-y: auto;
+              flex: 1 1 auto;
+              display: flex;
+              flex-direction: column;
+              gap: 6px;
+          }
+
+          .itemIngressoProjetorProvOn{
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              gap: 10px;
+              padding: 6px 10px;
+              border-radius: 9px;
+              background: rgba(255, 255, 255, .04);
+              border: 1px solid rgba(255, 255, 255, .06);
+              font-size: clamp(.88rem, 1.75vmin, 1.14rem);
+          }
+
+          .itemIngressoProjetorProvOn.recenteProjetorProvOn{
+              background: rgba(123, 216, 143, .14);
+              border-color: rgba(123, 216, 143, .48);
+          }
+
+          .nomeIngressoProjetorProvOn{
+              flex: 1 1 auto;
+              min-width: 0;
+              color: #ffffff;
+              font-weight: 600;
+              overflow: hidden;
+              text-overflow: ellipsis;
+              white-space: nowrap;
+          }
+
+          .horaIngressoProjetorProvOn{
               color: #b9c7bd;
-              font-size: clamp(.9rem, 1.9vmin, 1.25rem);
+              font-family: Consolas, "Courier New", monospace;
+              font-size: .92em;
+              font-variant-numeric: tabular-nums;
+              white-space: nowrap;
+          }
+
+          .tagIngressoProjetorProvOn{
+              padding: 1px 7px;
+              border-radius: 999px;
+              font-size: .75em;
+              font-weight: 700;
+              text-transform: uppercase;
+              white-space: nowrap;
+          }
+
+          .tagIngressoProjetorProvOn.novoTagProvOn{
+              background: #7bd88f;
+              color: #102418;
+          }
+
+          .tagIngressoProjetorProvOn.retornoTagProvOn{
+              background: rgba(239, 216, 170, .2);
+              color: #efd8aa;
+              border: 1px solid rgba(239, 216, 170, .4);
+          }
+
+          .vazioIngressosProjetorProvOn{
+              margin: auto 0;
+              text-align: center;
+              color: #93a79a;
+              font-size: clamp(.88rem, 1.7vmin, 1.08rem);
+              padding: 18px 8px;
+          }
+
+          .avisoSaidaProjetorProvOn{
+              width: 100%;
+              max-width: 1380px;
+              padding: 9px 18px;
+              border: 1px solid rgba(242, 201, 76, .5);
+              border-radius: 12px;
+              background: rgba(242, 201, 76, .12);
+              color: #ffe599;
+              font-size: clamp(.92rem, 1.95vmin, 1.32rem);
+              font-weight: 700;
+              letter-spacing: .01em;
+              box-sizing: border-box;
+          }
+
+          .rodapeProjetorProvOn{
+              margin-top: 5px;
+              color: #b9c7bd;
+              font-size: clamp(.82rem, 1.65vmin, 1.08rem);
+              font-variant-numeric: tabular-nums;
           }
 
           .btnTelaCheiaProjetorProvOn{
@@ -1395,6 +1647,143 @@
               display: none !important;
           }
 
+          /* Imagens ajustáveis na Prova Online (arraste com mouse/toque + botões rápidos) */
+          #perguntaAula .tableProvOn td::after{
+              content: "";
+              display: table;
+              clear: both;
+          }
+
+          .figAjustavelProvOn{
+              position: relative;
+              float: right;
+              display: inline-block;
+              max-width: 100%;
+              min-width: 90px;
+              margin: 4px 0 12px 16px;
+              padding: 8px;
+              border: 1px solid rgba(239, 216, 170, .24);
+              border-radius: 10px;
+              background: rgba(255, 255, 255, .05);
+              box-sizing: border-box;
+              user-select: none;
+              -webkit-user-select: none;
+              transition: border-color .16s, box-shadow .16s;
+          }
+
+          .figAjustavelProvOn:hover,
+          .figAjustavelProvOn.redimensionandoImgProvOn{
+              border-color: rgba(239, 216, 170, .7);
+              box-shadow: 0 4px 16px rgba(0, 0, 0, .28);
+          }
+
+          .imgAjustavelProvOn{
+              display: block;
+              width: 100%;
+              max-width: 100%;
+              height: auto;
+              filter: drop-shadow(1px 1px 6px rgba(255, 255, 255, .92));
+              cursor: zoom-in;
+          }
+
+          .barraImgProvOn{
+              position: absolute;
+              top: 5px;
+              right: 5px;
+              z-index: 4;
+              display: flex;
+              align-items: center;
+              gap: 2px;
+              padding: 2px 3px;
+              border: 1px solid rgba(239, 216, 170, .38);
+              border-radius: 7px;
+              background: rgba(17, 28, 28, .86);
+              opacity: 0;
+              transition: opacity .16s;
+          }
+
+          .figAjustavelProvOn:hover .barraImgProvOn,
+          .figAjustavelProvOn:focus-within .barraImgProvOn,
+          .figAjustavelProvOn.redimensionandoImgProvOn .barraImgProvOn{
+              opacity: 1;
+          }
+
+          @media (hover: none){
+              .barraImgProvOn{ opacity: .92; }
+          }
+
+          .btnImgProvOn{
+              width: 24px;
+              height: 24px;
+              padding: 0;
+              border: none;
+              border-radius: 5px;
+              background: transparent;
+              color: #efd8aa;
+              font-family: "Segoe UI", Arial, sans-serif;
+              font-size: 14px;
+              font-weight: 700;
+              line-height: 1;
+              cursor: pointer;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+          }
+
+          .btnImgProvOn:hover{
+              background: rgba(239, 216, 170, .2);
+              color: #fff;
+          }
+
+          .alcaResizeImgProvOn{
+              position: absolute;
+              bottom: 0;
+              z-index: 4;
+              width: 20px;
+              height: 20px;
+              touch-action: none;
+              opacity: .65;
+              transition: opacity .15s;
+          }
+
+          .figAjustavelProvOn:hover .alcaResizeImgProvOn,
+          .figAjustavelProvOn.redimensionandoImgProvOn .alcaResizeImgProvOn{
+              opacity: 1;
+          }
+
+          .alcaEsqImgProvOn{
+              left: 0;
+              cursor: nesw-resize;
+              border-bottom-left-radius: 9px;
+              background: linear-gradient(45deg, rgba(239, 216, 170, .85) 0 3px, transparent 3px 6px, rgba(239, 216, 170, .65) 6px 8px, transparent 8px);
+          }
+
+          .alcaDirImgProvOn{
+              right: 0;
+              cursor: nwse-resize;
+              border-bottom-right-radius: 9px;
+              background: linear-gradient(-45deg, rgba(239, 216, 170, .85) 0 3px, transparent 3px 6px, rgba(239, 216, 170, .65) 6px 8px, transparent 8px);
+          }
+
+          .cartaoOverlayProvOn.cartaoAmpliarImgProvOn{
+              max-width: min(92vw, 980px);
+              text-align: center;
+          }
+
+          .imgModalAmpliadaProvOn{
+              display: block;
+              max-width: 100%;
+              max-height: 74vh;
+              width: auto;
+              height: auto;
+              margin: 8px auto 12px;
+              padding: 10px;
+              border-radius: 10px;
+              background: rgba(255, 255, 255, .08);
+              filter: drop-shadow(1px 1px 7px rgba(255, 255, 255, .95));
+              box-sizing: border-box;
+          }
+
           /* Celular */
           @media (max-width: 600px){
               .quadroProvOn{ font-size: 16px; border-radius: 8px; }
@@ -1403,7 +1792,8 @@
               #perguntaAula .tableProvOn th{ grid-template-columns: minmax(0, 1fr); }
               #perguntaAula .tableProvOn th>button{ width: 100%; white-space: normal; }
               .rodapeEntregaProvOn .btnEntregarProvOn{ width: 100%; }
-              #perguntaAula .tableProvOn td img{ float: none; max-width: 100%; height: auto !important; margin: 8px auto; }
+              .figAjustavelProvOn{ float: none; display: block; margin: 10px auto; }
+              #perguntaAula .tableProvOn td img:not(.imgAjustavelProvOn){ float: none; max-width: 100%; height: auto !important; margin: 8px auto; }
           }
 
           /* Questão sem imagem vem com <img src=""> */
@@ -2327,7 +2717,8 @@
                     larguraBaseZoom: 0,
                     trocouPendente: false,
                     avisou5Min: false,
-                    dispensarTelaCheia: false
+                    dispensarTelaCheia: false,
+                    modalEntradaFechado: false
               };
 
               function escaparHtmlProvOn(txt){
@@ -2371,6 +2762,7 @@
                     sessaoProvOn.entregue = false;
                     sessaoProvOn.trocouPendente = false;
                     sessaoProvOn.dispensarTelaCheia = false;
+                    sessaoProvOn.modalEntradaFechado = false;
                     sessaoProvOn.escalaZoom = 1;
                     sessaoProvOn.larguraBaseZoom = 0;
 
@@ -2398,6 +2790,34 @@
                     return location.pathname + '?tela=2&aba=codigo' + ((new URLSearchParams(location.search)).has('teste') ? '&teste' : '');
                 }
 
+              function podeFecharModalEntradaProvOn_(){
+                    return Boolean(!sessaoProvOn.carregada || sessaoProvOn.entregue);
+                }
+
+              function fecharModalEntradaProvOn(){
+                    if(!podeFecharModalEntradaProvOn_()) return;
+                    sessaoProvOn.modalEntradaFechado = true;
+                    document.body.classList.remove('provOnExigeTelaCheia');
+                    var bloq = document.getElementById('bloqueioTelaCheiaProvOn');
+                    if(bloq) bloq.style.display = 'none';
+                    if(!sessaoProvOn.carregada && emTelaCheiaProvOn()){
+                      try{
+                        var sairFS = document.exitFullscreen || document.webkitExitFullscreen;
+                        if(sairFS) sairFS.call(document).catch(function(){});
+                      }catch(e){}
+                    }
+                }
+
+              function reabrirModalEntradaProvOn(){
+                    if(!sessaoProvOn.ativa) return;
+                    sessaoProvOn.modalEntradaFechado = false;
+                    atualizarBloqueioTelaCheiaProvOn();
+                    setTimeout(function(){
+                      var inp = document.getElementById('inputCodigoEntradaProvOn');
+                      if(inp) inp.focus();
+                    }, 30);
+                }
+
               function garantirAuxiliaresUIProvOn(){
                     if(!document.getElementById('bloqueioTelaCheiaProvOn')){
                       var linkChefe = sessaoProvOn.chefe
@@ -2405,10 +2825,11 @@
                         : '';
                       var bloq = document.createElement('div');
                       bloq.id = 'bloqueioTelaCheiaProvOn';
-                      bloq.className = 'bloqueioTelaCheiaProvOn';
+                      bloq.className = 'bloqueioTelaCheiaProvOn modoModalProvOn';
                       bloq.innerHTML =
                         '<div class="cartaoOverlayProvOn">' +
-                          '<h2>Prova Online</h2>' +
+                          '<button type="button" id="btnFecharTopoEntradaProvOn" class="btnFecharTopoOverlayProvOn" title="Fechar e acessar o sistema de notas" aria-label="Fechar" onclick="fecharModalEntradaProvOn()">&times;</button>' +
+                          '<h2 style="padding-right:34px;">Prova Online</h2>' +
                           '<ul class="listaModalProvOn">' +
                             '<li><b>Saída da página:</b> se sair da página, os dados das questões abertas são atualizados automaticamente.</li>' +
                             '<li><b>Envio por assunto:</b> envie cada assunto pelo seu botão individual <i>"Enviar respostas"</i>.</li>' +
@@ -2420,11 +2841,17 @@
                           '</div>' +
                           '<div id="erroCodigoEntradaProvOn" class="erroCodigoProvOn"></div>' +
                           '<div class="acoesOverlayProvOn">' +
-                            '<button type="button" class="btnSecundarioProvOn" onclick="sair()">Sair da conta</button>' +
+                            '<button type="button" id="btnFecharEntradaProvOn" class="btnSecundarioProvOn" onclick="fecharModalEntradaProvOn()">Ver notas</button>' +
+                            '<button type="button" id="btnSairContaOverlayProvOn" class="btnSecundarioProvOn" style="display:none;" onclick="sair()">Sair da conta</button>' +
                             linkChefe +
                             '<button type="button" id="btnIniciarProvaProvOn" class="btnPrimarioProvOn" onclick="acionarIniciarProvaProvOn()">Iniciar prova</button>' +
                           '</div>' +
                         '</div>';
+                      bloq.addEventListener('click', function(e){
+                        if(e.target === bloq && podeFecharModalEntradaProvOn_()){
+                          fecharModalEntradaProvOn();
+                        }
+                      });
                       document.body.appendChild(bloq);
                     }
 
@@ -2683,11 +3110,11 @@
                     window.addEventListener('resize', sessaoProvOn.onResizeZoom);
                 }
 
-              function abrirModalProvOn(htmlCartao, fecharFora){
+              function abrirModalProvOn(htmlCartao, fecharFora, classeExtraCartao){
                     var modal = document.getElementById('modalProvOn');
                     if(!modal) return;
                     modal.dataset.fecharFora = fecharFora ? "1" : "0";
-                    modal.innerHTML = '<div class="cartaoOverlayProvOn">' + htmlCartao + '</div>';
+                    modal.innerHTML = '<div class="cartaoOverlayProvOn' + (classeExtraCartao ? (' ' + classeExtraCartao) : '') + '">' + htmlCartao + '</div>';
                     modal.style.display = 'flex';
                 }
 
@@ -2702,18 +3129,52 @@
 
               function atualizarBloqueioTelaCheiaProvOn(){
                     if(!sessaoProvOn.ativa) return;
-                    var bloq = document.getElementById('bloqueioTelaCheiaProvOn');
+                    var bloq = document.getElementById('bloqueioTelaCheiaProvOn'),
+                        btnTopo = document.getElementById('btnFecharTopoEntradaProvOn'),
+                        btnFechar = document.getElementById('btnFecharEntradaProvOn'),
+                        btnSair = document.getElementById('btnSairContaOverlayProvOn'),
+                        btn = document.getElementById('btnIniciarProvaProvOn');
                     var emFS = emTelaCheiaProvOn() || sessaoProvOn.dispensarTelaCheia;
+                    var podeFechar = podeFecharModalEntradaProvOn_();
 
-                    //Se o aluno saiu da tela cheia após já ter liberado, exige digitar o código atual novamente para voltar
+                    //Se ainda não iniciou a prova (ou já entregou), funciona como modal sobreposto ao sistema de notas
+                    if(podeFechar){
+                      document.body.classList.remove('provOnExigeTelaCheia');
+                      if(bloq) bloq.classList.add('modoModalProvOn');
+                      if(btnTopo) btnTopo.style.display = 'inline-flex';
+                      if(btnFechar) btnFechar.style.display = '';
+                      if(btnSair) btnSair.style.display = 'none';
+                      if(btn && !sessaoProvOn.validandoCodigo) btn.textContent = "Iniciar prova";
+
+                      //Se a prova já foi carregada e entregue, não bloqueia mais a visualização
+                      if(sessaoProvOn.carregada && sessaoProvOn.entregue){
+                        if(bloq) bloq.style.display = 'none';
+                        return;
+                      }
+
+                      if(sessaoProvOn.modalEntradaFechado){
+                        if(bloq) bloq.style.display = 'none';
+                      }else{
+                        if(bloq) bloq.style.display = 'flex';
+                      }
+                      return;
+                    }
+
+                    //Prova já iniciada e ainda não entregue: exige tela cheia e oculta o conteúdo se sair dela
+                    if(bloq) bloq.classList.remove('modoModalProvOn');
+                    if(btnTopo) btnTopo.style.display = 'none';
+                    if(btnFechar) btnFechar.style.display = 'none';
+                    if(btnSair) btnSair.style.display = '';
+
                     if(!emFS && !sessaoProvOn.validandoCodigo && sessaoProvOn.codigoLiberado){
                       sessaoProvOn.codigoLiberado = false;
                       var inp = document.getElementById('inputCodigoEntradaProvOn'),
-                          err = document.getElementById('erroCodigoEntradaProvOn'),
-                          btn = document.getElementById('btnIniciarProvaProvOn');
+                          err = document.getElementById('erroCodigoEntradaProvOn');
                       if(inp) inp.value = "";
                       if(err) err.textContent = "";
-                      if(btn){ btn.disabled = false; btn.textContent = "Iniciar prova"; }
+                      if(btn){ btn.disabled = false; btn.textContent = "Retornar à prova"; }
+                    }else if(!emFS && !sessaoProvOn.validandoCodigo && btn){
+                      btn.textContent = "Retornar à prova";
                     }
 
                     var liberado = emFS && sessaoProvOn.codigoLiberado && sessaoProvOn.carregada;
@@ -2788,9 +3249,15 @@
                     var falhaValidacao = function(msg, encerrada){
                       sessaoProvOn.validandoCodigo = false;
                       sessaoProvOn.codigoLiberado = false;
-                      if(btn){ btn.disabled = Boolean(encerrada); btn.textContent = "Iniciar prova"; }
+                      if(btn){ btn.disabled = Boolean(encerrada); btn.textContent = sessaoProvOn.carregada ? "Retornar à prova" : "Iniciar prova"; }
                       if(err){ err.style.color = "#ff9d9d"; err.textContent = msg; }
                       if(inp && !encerrada){ inp.value = ""; inp.focus(); }
+                      if(!sessaoProvOn.carregada && emTelaCheiaProvOn()){
+                        try{
+                          var sairFS = document.exitFullscreen || document.webkitExitFullscreen;
+                          if(sairFS) sairFS.call(document).catch(function(){});
+                        }catch(e){}
+                      }
                       atualizarBloqueioTelaCheiaProvOn();
                     };
 
@@ -2828,9 +3295,11 @@
 
               function montarQuadroProvOn_(a){
                     sessaoProvOn.carregada = true;
+                    sessaoProvOn.modalEntradaFechado = false;
                     sessaoProvOn.entregue = Boolean(a.entregue);
                     sessaoProvOn.trocouPendente = Boolean(a.trocou);
                     if(Number.isInteger(a.linha)) sessaoProvOn.linha = a.linha;
+                    document.body.classList.add('provOnZoomAtivo');
 
                     document.getElementById('questaoEmAula').outerHTML =
                     `<div id="questaoEmAula" class="palcoZoomProvOn">
@@ -2892,13 +3361,27 @@
                     sessaoProvOn.avisou5Min = false;
                     sessaoProvOn.codigoLiberado = false;
                     sessaoProvOn.carregada = false;
+                    sessaoProvOn.modalEntradaFechado = false;
 
-                    document.body.classList.add('provOnZoomAtivo');
                     garantirAuxiliaresUIProvOn();
                     instalarGestosZoomProvOn_();
 
                     if(!a.bloqueadaCodigo && Array.isArray(a.assuntos)){
                       montarQuadroProvOn_(a);
+                    }else{
+                      var qeaEl = document.getElementById('questaoEmAula');
+                      if(qeaEl){
+                        var prazoTxt = a.prazo
+                          ? (' · Envio até ' + new Date(a.prazo).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}))
+                          : '';
+                        qeaEl.outerHTML =
+                          '<div id="questaoEmAula">' +
+                            '<div id="bannerDisponivelProvOn" class="bannerDisponivelProvOn">' +
+                              '<span>📝 <b>Prova Online disponível</b>' + escaparHtmlProvOn(prazoTxt) + '</span>' +
+                              '<button type="button" class="btnPrimarioProvOn" onclick="reabrirModalEntradaProvOn()">Ingressar na prova</button>' +
+                            '</div>' +
+                          '</div>';
+                      }
                     }
 
                     //Tooltips nos itens de Dados e Fórmulas
@@ -2995,10 +3478,17 @@
                     };
                     document.addEventListener('visibilitychange', sessaoProvOn.onVisibility);
 
-                    ////////////////////Impede que a página recarregue//////////////////////
+                    ////////////////////Tecla Esc fecha o modal inicial e F5/Ctrl+R só bloqueiam durante a prova ativa//////////////////////
                     sessaoProvOn.onKeydown = (e) => {
-                      const recarregar =  e.key === "F5" || (e.ctrlKey && e.key.toLowerCase() === "r");
-                      if (recarregar) { e.preventDefault(); }
+                      if (e.key === "Escape" && podeFecharModalEntradaProvOn_()) {
+                        var bloqEl = document.getElementById('bloqueioTelaCheiaProvOn');
+                        if (bloqEl && bloqEl.style.display !== 'none') {
+                          fecharModalEntradaProvOn();
+                          return;
+                        }
+                      }
+                      const recarregar = e.key === "F5" || (e.ctrlKey && e.key.toLowerCase() === "r");
+                      if (recarregar && sessaoProvOn.carregada && !sessaoProvOn.entregue) { e.preventDefault(); }
                     };
                     document.addEventListener("keydown", sessaoProvOn.onKeydown);
                 }
@@ -3034,6 +3524,173 @@
                     return String(textoFallback || "").replace(/\.pptx$/i,"");
                 }
 
+              function abrirImagemAmpliadaProvOn_(src){
+                    if(!src) return;
+                    abrirModalProvOn(
+                      '<button type="button" class="btnFecharTopoOverlayProvOn" title="Fechar" aria-label="Fechar" onclick="fecharModalProvOn()">&times;</button>' +
+                      '<img class="imgModalAmpliadaProvOn" src="' + escaparHtmlProvOn(src) + '" alt="Imagem da questão">' +
+                      '<div class="acoesOverlayProvOn" style="justify-content:center;margin-top:8px;">' +
+                        '<button type="button" class="btnPrimarioProvOn" onclick="fecharModalProvOn()">Fechar</button>' +
+                      '</div>',
+                      true,
+                      'cartaoAmpliarImgProvOn'
+                    );
+                }
+
+              function prepararImagensAjustaveisProvOn_(){
+                    var container = document.getElementById('perguntaAula');
+                    if(!container) return;
+
+                    container.querySelectorAll('table.tableProvOn td img').forEach(function(img){
+                      if(img.closest('.figAjustavelProvOn')) return;
+                      var src = (img.getAttribute('src') || '').trim();
+                      if(!src) return;
+
+                      var altStyle = (img.style && img.style.height) ? String(img.style.height).trim() : '';
+                      var alturaInicialPx = 180;
+                      var mCm = altStyle.match(/^(\d+(?:[.,]\d+)?)\s*cm$/i);
+                      var mPx = altStyle.match(/^(\d+(?:[.,]\d+)?)\s*px$/i);
+                      if(mCm){
+                        var valCm = parseFloat(mCm[1].replace(',', '.'));
+                        if(valCm > 0) alturaInicialPx = Math.round(valCm * 37.7953);
+                      }else if(mPx){
+                        var valPx = parseFloat(mPx[1].replace(',', '.'));
+                        if(valPx > 0) alturaInicialPx = Math.round(valPx);
+                      }
+
+                      var fig = document.createElement('div');
+                      fig.className = 'figAjustavelProvOn';
+
+                      img.removeAttribute('align');
+                      img.className = (img.className ? img.className + ' ' : '') + 'imgAjustavelProvOn';
+                      img.draggable = false;
+                      img.style.cssText = 'display:block;width:auto;max-width:100%;height:' + alturaInicialPx + 'px;';
+
+                      img.parentNode.insertBefore(fig, img);
+                      fig.appendChild(img);
+
+                      var barra = document.createElement('div');
+                      barra.className = 'barraImgProvOn';
+                      barra.innerHTML =
+                        '<button type="button" class="btnImgProvOn" data-acao="diminuir" title="Diminuir imagem">&minus;</button>' +
+                        '<button type="button" class="btnImgProvOn" data-acao="aumentar" title="Aumentar imagem">+</button>' +
+                        '<button type="button" class="btnImgProvOn" data-acao="padrao" title="Tamanho padrão">&#8634;</button>' +
+                        '<button type="button" class="btnImgProvOn" data-acao="ampliar" title="Ampliar imagem">&#10530;</button>';
+                      fig.appendChild(barra);
+
+                      var alcaEsq = document.createElement('span');
+                      alcaEsq.className = 'alcaResizeImgProvOn alcaEsqImgProvOn';
+                      alcaEsq.dataset.lado = 'esq';
+                      alcaEsq.title = 'Arraste para ajustar o tamanho da imagem';
+
+                      var alcaDir = document.createElement('span');
+                      alcaDir.className = 'alcaResizeImgProvOn alcaDirImgProvOn';
+                      alcaDir.dataset.lado = 'dir';
+                      alcaDir.title = 'Arraste para ajustar o tamanho da imagem';
+
+                      fig.appendChild(alcaEsq);
+                      fig.appendChild(alcaDir);
+
+                      var larguraMaximaPermitida = function(){
+                        var td = fig.closest('td');
+                        return Math.max(140, (td ? td.clientWidth : 680) - 8);
+                      };
+
+                      var definirLarguraFig = function(novaLarg){
+                        var limMax = larguraMaximaPermitida();
+                        var largFinal = Math.round(Math.max(90, Math.min(limMax, novaLarg)));
+                        img.style.width = '100%';
+                        img.style.height = 'auto';
+                        fig.style.width = largFinal + 'px';
+                      };
+
+                      var inicializarDimensoes = function(){
+                        if(!img.naturalWidth || !img.naturalHeight) return;
+                        var razao = img.naturalWidth / img.naturalHeight;
+                        var largPadrao = Math.round(alturaInicialPx * razao) + 16;
+                        var limMax = larguraMaximaPermitida();
+                        largPadrao = Math.max(100, Math.min(limMax, largPadrao));
+                        fig.dataset.larguraPadrao = String(largPadrao);
+                        fig.dataset.razao = String(razao);
+                        if(!fig.dataset.ajustadaUsuario){
+                          definirLarguraFig(largPadrao);
+                        }
+                      };
+
+                      if(img.complete && img.naturalWidth > 0){
+                        inicializarDimensoes();
+                      }else{
+                        img.addEventListener('load', inicializarDimensoes, { once: true });
+                      }
+
+                      img.addEventListener('dblclick', function(e){
+                        e.preventDefault();
+                        abrirImagemAmpliadaProvOn_(src);
+                      });
+
+                      barra.addEventListener('click', function(e){
+                        var btn = e.target && e.target.closest ? e.target.closest('.btnImgProvOn') : null;
+                        if(!btn) return;
+                        e.preventDefault();
+                        e.stopPropagation();
+                        var acao = btn.dataset.acao;
+                        var largAtual = fig.offsetWidth || Number(fig.dataset.larguraPadrao) || 220;
+                        if(acao === 'aumentar'){
+                          fig.dataset.ajustadaUsuario = '1';
+                          definirLarguraFig(largAtual * 1.25);
+                        }else if(acao === 'diminuir'){
+                          fig.dataset.ajustadaUsuario = '1';
+                          definirLarguraFig(largAtual / 1.25);
+                        }else if(acao === 'padrao'){
+                          fig.dataset.ajustadaUsuario = '';
+                          definirLarguraFig(Number(fig.dataset.larguraPadrao) || 220);
+                        }else if(acao === 'ampliar'){
+                          abrirImagemAmpliadaProvOn_(src);
+                        }
+                      });
+
+                      [alcaEsq, alcaDir].forEach(function(alca){
+                        alca.addEventListener('pointerdown', function(e){
+                          if(e.button && e.button !== 0) return;
+                          e.preventDefault();
+                          e.stopPropagation();
+                          var startX = e.clientX,
+                              startY = e.clientY,
+                              largIni = fig.offsetWidth || 200,
+                              razao = Number(fig.dataset.razao) || 1.33,
+                              lado = alca.dataset.lado;
+
+                          fig.classList.add('redimensionandoImgProvOn');
+                          fig.dataset.ajustadaUsuario = '1';
+                          try{ alca.setPointerCapture(e.pointerId); }catch(err){}
+
+                          var aoMover = function(ev){
+                            ev.preventDefault();
+                            var esc = sessaoProvOn.escalaZoom || 1,
+                                dx = (ev.clientX - startX) / esc,
+                                dy = (ev.clientY - startY) / esc,
+                                deltaH = (lado === 'esq') ? (-dx) : dx,
+                                deltaV = dy * razao,
+                                delta = (Math.abs(deltaH) >= Math.abs(deltaV)) ? deltaH : deltaV;
+                            definirLarguraFig(largIni + delta);
+                          };
+
+                          var aoSoltar = function(ev){
+                            fig.classList.remove('redimensionandoImgProvOn');
+                            try{ alca.releasePointerCapture(ev.pointerId); }catch(err){}
+                            alca.removeEventListener('pointermove', aoMover);
+                            alca.removeEventListener('pointerup', aoSoltar);
+                            alca.removeEventListener('pointercancel', aoSoltar);
+                          };
+
+                          alca.addEventListener('pointermove', aoMover);
+                          alca.addEventListener('pointerup', aoSoltar);
+                          alca.addEventListener('pointercancel', aoSoltar);
+                        });
+                      });
+                    });
+                }
+
               //Monta as tabelas e devolve a cada assunto o estado salvo na planilha
               function preencherProvOn(a){
                     var dadosPerg = document.getElementById('dadosPerg'), blocoDados = document.getElementById('blocoDadosProvOn'),
@@ -3053,6 +3710,7 @@
                     }
 
                     document.getElementById('perguntaAula').innerHTML = a.assuntos.map(function(assunto){ return assunto.html; }).join("");
+                    prepararImagensAjustaveisProvOn_();
                     exibirNotasProvOn(a.textoNotas);
 
                     //Impede a sugestão automática de valores que oculta a formatação do input, importante para o feedback de cores
@@ -3104,7 +3762,7 @@
 
 
               function bloquearAssuntoProvOn(tabela){
-                    tabela.querySelectorAll("input,select,button").forEach(function(el){ el.disabled = true; });
+                    tabela.querySelectorAll("input,select,button:not(.btnImgProvOn)").forEach(function(el){ el.disabled = true; });
                     tabela.classList.add("encerradoProvOn");
                     tabela.querySelector("th>button").textContent = "Envios encerrados";
                 }
@@ -3255,6 +3913,7 @@
                       btn.disabled = true;
                       btn.textContent = "Prova entregue";
                     }
+                    atualizarBloqueioTelaCheiaProvOn();
                 }
 
               function temRespostasPreenchidasAssuntoProvOn_(tabela){
@@ -3373,38 +4032,118 @@
                     if(aval) aval.style.display = 'none';
                     if(typeof manterTelaLigada === "function") manterTelaLigada(true);
 
+                    var fmtHoraBrasilia = new Intl.DateTimeFormat("pt-BR", {
+                      timeZone: "America/Sao_Paulo",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      second: "2-digit",
+                      hour12: false
+                    });
+                    var fmtPrazoBrasilia = new Intl.DateTimeFormat("pt-BR", {
+                      timeZone: "America/Sao_Paulo",
+                      day: "2-digit",
+                      month: "2-digit",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                      hour12: false
+                    });
+
                     var CIRC = 2 * Math.PI * 116;
                     var painel = document.createElement('div');
                     painel.id = 'telaCodigoProfessorProvOn';
                     painel.className = 'telaCodigoProfessorProvOn';
                     painel.innerHTML =
                       '<button type="button" class="btnTelaCheiaProjetorProvOn" onclick="if(!emTelaCheiaProvOn()){var p=document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen;if(p)p.call(document.documentElement);}else{var s=document.exitFullscreen||document.webkitExitFullscreen;if(s)s.call(document);}">⛶ Tela cheia</button>' +
-                      '<div>' +
-                        '<div class="rotuloProjetorProvOn">Acesse o sistema</div>' +
-                        '<div class="linkGiganteProjetorProvOn">tinyurl.com/ifscrinotas</div>' +
-                      '</div>' +
-                      '<div>' +
-                        '<div class="rotuloProjetorProvOn">Código para iniciar e entregar a prova</div>' +
-                        '<div class="anelCodigoWrapProvOn">' +
-                          '<svg class="anelCodigoSvgProvOn" viewBox="0 0 260 260">' +
-                            '<circle class="anelCodigoTrilhaProvOn" cx="130" cy="130" r="116"></circle>' +
-                            '<circle id="anelProgressoProjetorProvOn" class="anelCodigoProgressoProvOn" cx="130" cy="130" r="116" stroke-dasharray="' + CIRC.toFixed(2) + '" stroke-dashoffset="0"></circle>' +
-                          '</svg>' +
-                          '<div class="mioloCodigoProjetorProvOn">' +
-                            '<div id="codigoProjetorProvOn" class="codigoGiganteProjetorProvOn">··</div>' +
-                            '<div id="segundosProjetorProvOn" class="segundosCodigoProjetorProvOn">Carregando...</div>' +
-                          '</div>' +
+                      '<div class="topoProjetorProvOn">' +
+                        '<div class="blocoLinkProjetorProvOn">' +
+                          '<div class="rotuloProjetorProvOn">Acesse o sistema</div>' +
+                          '<div class="linkGiganteProjetorProvOn">tinyurl.com/ifscrinotas</div>' +
+                        '</div>' +
+                        '<div class="blocoRelogioProjetorProvOn">' +
+                          '<div class="rotuloProjetorProvOn">Horário de Brasília</div>' +
+                          '<div id="relogioBrasiliaProjetorProvOn" class="relogioBrasiliaProjetorProvOn">--:--:--</div>' +
+                          '<div id="rodapeProjetorProvOn" class="rodapeProjetorProvOn">Sincronizando com o servidor...</div>' +
                         '</div>' +
                       '</div>' +
-                      '<div id="rodapeProjetorProvOn" class="rodapeProjetorProvOn">Sincronizando com o servidor...</div>';
+                      '<div class="corpoProjetorProvOn">' +
+                        '<div class="blocoAnelProjetorProvOn">' +
+                          '<div class="rotuloProjetorProvOn">Código para iniciar e entregar a prova</div>' +
+                          '<div class="anelCodigoWrapProvOn">' +
+                            '<svg class="anelCodigoSvgProvOn" viewBox="0 0 260 260">' +
+                              '<circle class="anelCodigoTrilhaProvOn" cx="130" cy="130" r="116"></circle>' +
+                              '<circle id="anelProgressoProjetorProvOn" class="anelCodigoProgressoProvOn" cx="130" cy="130" r="116" stroke-dasharray="' + CIRC.toFixed(2) + '" stroke-dashoffset="0"></circle>' +
+                            '</svg>' +
+                            '<div class="mioloCodigoProjetorProvOn">' +
+                              '<div id="codigoProjetorProvOn" class="codigoGiganteProjetorProvOn">··</div>' +
+                              '<div id="segundosProjetorProvOn" class="segundosCodigoProjetorProvOn">Carregando...</div>' +
+                            '</div>' +
+                          '</div>' +
+                        '</div>' +
+                        '<div class="painelIngressosProjetorProvOn">' +
+                          '<div class="cabecalhoIngressosProjetorProvOn">' +
+                            '<span class="tituloIngressosProjetorProvOn">Últimos alunos a ingressar</span>' +
+                            '<span id="contadorIngressosProjetorProvOn" class="contagemIngressosProjetorProvOn">0 ingressos</span>' +
+                          '</div>' +
+                          '<ul id="listaIngressosProjetorProvOn" class="listaIngressosProjetorProvOn">' +
+                            '<li class="vazioIngressosProjetorProvOn">Aguardando ingresso dos alunos com o código...</li>' +
+                          '</ul>' +
+                        '</div>' +
+                      '</div>' +
+                      '<div class="avisoSaidaProjetorProvOn">⚠️ Atenção: os últimos 2 alunos deverão aguardar e sair juntos da sala.</div>';
                     document.body.appendChild(painel);
 
-                    var estadoProjetor = { codigos: {}, offsetMs: 0, ativo: false, buscando: false };
+                    var estadoProjetor = {
+                      codigos: {},
+                      offsetMs: 0,
+                      ativo: false,
+                      buscando: false,
+                      prazoIso: "",
+                      turma: "",
+                      ultimosIngressos: [],
+                      totalIngressos: 0,
+                      assinaturaIngressos: ""
+                    };
                     window._aoFalharRedeProjetorProvOn = function(){
                       estadoProjetor.buscando = false;
                       var rodape = document.getElementById('rodapeProjetorProvOn');
-                      if(rodape && !estadoProjetor.ativo) rodape.textContent = "Sem conexão no momento. Tentando reconectar automaticamente...";
+                      if(rodape && !estadoProjetor.ativo) rodape.textContent = "Sem conexão no momento. Tentando reconectar...";
                     };
+
+                    function renderizarIngressosProjetor(agoraSrv){
+                      var listaEl = document.getElementById('listaIngressosProjetorProvOn'),
+                          contEl = document.getElementById('contadorIngressosProjetorProvOn');
+                      if(contEl){
+                        var tot = Number(estadoProjetor.totalIngressos || 0);
+                        contEl.textContent = tot + (tot === 1 ? " aluno" : " alunos");
+                      }
+                      if(!listaEl) return;
+                      var itens = Array.isArray(estadoProjetor.ultimosIngressos) ? estadoProjetor.ultimosIngressos : [];
+                      if(!itens.length){
+                        var chaveVazia = "vazio";
+                        if(estadoProjetor.assinaturaIngressos !== chaveVazia){
+                          estadoProjetor.assinaturaIngressos = chaveVazia;
+                          listaEl.innerHTML = '<li class="vazioIngressosProjetorProvOn">Aguardando ingresso dos alunos com o código...</li>';
+                        }
+                        return;
+                      }
+                      var htmlItens = itens.map(function(it){
+                        var tsMs = Date.parse(it.ts || ""),
+                            recente = Number.isFinite(tsMs) && (agoraSrv - tsMs) >= -5000 && (agoraSrv - tsMs) <= 45000,
+                            horaTxt = Number.isFinite(tsMs) ? fmtHoraBrasilia.format(new Date(tsMs)) : "--:--:--",
+                            tagHtml = recente
+                              ? '<span class="tagIngressoProjetorProvOn novoTagProvOn">Novo</span>'
+                              : (it.reingresso ? '<span class="tagIngressoProjetorProvOn retornoTagProvOn">Retorno</span>' : '');
+                        return '<li class="itemIngressoProjetorProvOn' + (recente ? ' recenteProjetorProvOn' : '') + '">' +
+                                 '<span class="horaIngressoProjetorProvOn">' + escaparHtmlProvOn(horaTxt) + '</span>' +
+                                 '<span class="nomeIngressoProjetorProvOn">' + escaparHtmlProvOn(it.nome || "") + '</span>' +
+                                 tagHtml +
+                               '</li>';
+                      }).join("");
+                      if(estadoProjetor.assinaturaIngressos !== htmlItens){
+                        estadoProjetor.assinaturaIngressos = htmlItens;
+                        listaEl.innerHTML = htmlItens;
+                      }
+                    }
 
                     function buscarCodigosServidor(){
                       if(estadoProjetor.buscando) return;
@@ -3420,10 +4159,11 @@
                           estadoProjetor.offsetMs = ret.servidorMs - (Date.now() - meioRtt);
                           Object.assign(estadoProjetor.codigos, ret.codigos || {});
                           estadoProjetor.ativo = true;
-                          if(rodape){
-                            var fim = new Date(ret.prazo).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
-                            rodape.textContent = "Turma " + ret.turma + " · Encerramento: " + fim;
-                          }
+                          estadoProjetor.turma = ret.turma || "";
+                          estadoProjetor.prazoIso = ret.prazo || "";
+                          estadoProjetor.ultimosIngressos = Array.isArray(ret.ultimosIngressos) ? ret.ultimosIngressos : [];
+                          estadoProjetor.totalIngressos = Number(ret.totalIngressos || estadoProjetor.ultimosIngressos.length || 0);
+                          renderizarIngressosProjetor(Date.now() + estadoProjetor.offsetMs);
                         }else{
                           estadoProjetor.ativo = false;
                           if(codEl) codEl.textContent = "--";
@@ -3443,12 +4183,38 @@
                       buscarCodigosServidor();
                     }
 
-                    setInterval(buscarCodigosServidor, 45000);
-
+                    //Consulta frequente (8s) para atualizar rapidamente a lista de alunos que ingressaram com o código
                     setInterval(function(){
-                      if(!estadoProjetor.ativo) return;
+                      if(!document.hidden) buscarCodigosServidor();
+                    }, 8000);
+                    document.addEventListener('visibilitychange', function(){
+                      if(!document.hidden) buscarCodigosServidor();
+                    });
+
+                    var ultimoSegundoRelogio = -1;
+                    setInterval(function(){
                       var agoraSrv = Date.now() + estadoProjetor.offsetMs,
-                          minuto = Math.floor(agoraSrv / 60000),
+                          segAtual = Math.floor(agoraSrv / 1000);
+
+                      if(segAtual !== ultimoSegundoRelogio){
+                        ultimoSegundoRelogio = segAtual;
+                        var relEl = document.getElementById('relogioBrasiliaProjetorProvOn');
+                        if(relEl) relEl.textContent = fmtHoraBrasilia.format(new Date(agoraSrv));
+
+                        if(estadoProjetor.ativo){
+                          var rodape = document.getElementById('rodapeProjetorProvOn');
+                          if(rodape && estadoProjetor.prazoIso){
+                            var prazoDt = new Date(estadoProjetor.prazoIso),
+                                fimTxt = fmtPrazoBrasilia.format(prazoDt),
+                                restMin = Math.max(0, Math.ceil((prazoDt.getTime() - agoraSrv) / 60000));
+                            rodape.textContent = "Turma " + estadoProjetor.turma + " · Término: " + fimTxt + (restMin > 0 ? (" (" + restMin + " min)") : " (Encerrado)");
+                          }
+                          renderizarIngressosProjetor(agoraSrv);
+                        }
+                      }
+
+                      if(!estadoProjetor.ativo) return;
+                      var minuto = Math.floor(agoraSrv / 60000),
                           decorridoMs = agoraSrv % 60000,
                           restanteMs = 60000 - decorridoMs,
                           fracaoRestante = Math.max(0, Math.min(1, restanteMs / 60000)),
